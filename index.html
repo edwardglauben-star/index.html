@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090e18">
+<title>AI GOLD SCALPER ANALYST — ELITE 2.0</title>
+<style>
+:root{--gold:#f5c451;--bg:#090e18;--card:#131d2c;--line:#26364a;--muted:#9eacc0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#edf2fa;font-family:Arial,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
+header{text-align:center;padding:18px 5px 12px}
+.logo{font-size:34px}h1{font-size:23px;color:var(--gold);margin:8px 0}
+.sub{color:#91a0b5;font-size:12px;letter-spacing:.7px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:13px 0}
+h2{font-size:15px;color:var(--gold);margin:0 0 13px}
+label{display:block;color:#aab8ca;font-size:13px;margin:12px 0 6px}
+input,select{width:100%;padding:12px;background:#091321;color:white;border:1px solid #34445a;border-radius:9px;font-size:14px}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preview{width:100%;margin-top:10px;border-radius:8px;display:none;max-height:240px;object-fit:contain;background:#07101c}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--gold);color:#111827;font-weight:bold;font-size:15px;margin-top:12px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#26364a;color:#edf2fa}
+.status{text-align:center;padding:13px;border-radius:10px;background:#202b3b;color:var(--gold);font-weight:bold;font-size:13px}
+.result{font-size:27px;text-align:center;font-weight:bold;color:var(--gold);padding:15px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #2c394a;padding:11px 0;font-size:13px}
+.row span:last-child{text-align:right}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.note{border:1px solid #6b5425;background:#2b2415;color:#f3d78e;border-radius:9px;padding:11px;font-size:12px;line-height:1.5}
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid #6b5a2b;border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;color:#77869a;font-size:11px;padding:20px}
+@media(max-width:420px){body{padding:10px}.card{padding:13px}.uploads{gap:8px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🥇</div>
+<h1>AI GOLD SCALPER</h1>
+<div class="sub">ELITE MARKET ANALYST • XAUUSD • VERSION 2.0</div>
+</header>
+
+<div class="card">
+<h2>01 — MARKET SETTINGS</h2>
+<label for="symbol">Trading instrument</label>
+<select id="symbol"><option value="XAUUSD">XAUUSD — Gold</option></select>
+<label for="timeframe">Analysis timeframe</label>
+<select id="timeframe"><option value="M5">M5 — 5 Minutes</option></select>
+<label for="balance">Account balance (optional)</label>
+<input id="balance" type="number" min="0" step="any" placeholder="Enter balance">
+</div>
+
+<div class="card">
+<h2>02 — MT5 CHART SCREENSHOTS</h2>
+<div class="uploads">
+<div>
+<label for="image1">Screenshot 1</label>
+<input type="file" id="image1" accept="image/*">
+<img id="preview1" class="preview" alt="Screenshot 1 preview">
+</div>
+<div>
+<label for="image2">Screenshot 2</label>
+<input type="file" id="image2" accept="image/*">
+<img id="preview2" class="preview" alt="Screenshot 2 preview">
+</div>
+</div>
+<p class="small">Upload two clear XAUUSD M5 screenshots. Keep candles, price scale and timeframe visible. For the most useful comparison, use screenshots taken close together.</p>
+<div class="row"><span>Screenshot 1</span><span id="file1">Not uploaded</span></div>
+<div class="row"><span>Screenshot 2</span><span id="file2">Not uploaded</span></div>
+</div>
+
+<div class="card">
+<h2>03 — ANALYSIS CHECKLIST</h2>
+<div class="row"><span>Screenshot quality</span><span id="quality">Waiting</span></div>
+<div class="row"><span>Previous candles</span><span id="previous">Not analysed</span></div>
+<div class="row"><span>Current candle</span><span id="current">Not analysed</span></div>
+<div class="row"><span>Bullish / bearish patterns</span><span id="patterns">Not analysed</span></div>
+<div class="row"><span>Wick rejection</span><span id="wicks">Not analysed</span></div>
+<div class="row"><span>Market momentum</span><span id="momentum">Not analysed</span></div>
+<div class="row"><span>Candle-close confirmation</span><span id="closecheck">Not analysed</span></div>
+</div>
+
+<div class="card">
+<h2>04 — ANALYSIS RESULT</h2>
+<div class="status" id="status" role="status" aria-live="polite">WAITING FOR SCREENSHOTS</div>
+<div class="result" id="signal">WAIT</div>
+<div class="row"><span>BUY confidence</span><span id="buy">—</span></div>
+<div class="row"><span>SELL confidence</span><span id="sell">—</span></div>
+<div class="row"><span>Entry price</span><span id="entry">—</span></div>
+<div class="row"><span>Stop Loss</span><span id="sl">—</span></div>
+<div class="row"><span>Take Profit</span><span id="tp">—</span></div>
+<p class="small" id="explanation">Upload both screenshots to begin. This free offline version checks the uploads but does not yet have a genuine AI vision model connected.</p>
+</div>
+
+<button id="analyze">ANALYSE MY CHARTS</button>
+<button id="reset" class="secondary" type="button">RESET FOR NEXT ANALYSIS</button>
+
+<div class="card">
+<h2>05 — SAFETY RULES</h2>
+<p class="small">
+✓ Do not trade from an unconfirmed candle.<br>
+✓ Check trend, momentum and price levels before entry.<br>
+✓ Reject conflicting signals.<br>
+✓ WAIT when confirmation is missing.<br>
+✓ A confidence percentage must come from a tested model, not a guess.<br>
+✓ Never risk money you cannot afford to lose. No signal guarantees profit.
+</p>
+</div>
+<div class="note">IMPORTANT: This version is a free website prototype. It validates and previews your screenshots, but it does not visually understand candles or generate genuine BUY/SELL signals. It deliberately shows WAIT instead of inventing prices or confidence scores. A real screenshot-reading AI requires a compatible model/service.</div>
+<footer>AI GOLD SCALPER ANALYST • ELITE VERSION 2.0</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const files = {image1:null,image2:null};
+function setStatus(message, busy=false){
+  $('status').innerHTML = busy ? '<span class="spinner"></span>'+message : message;
+}
+function clearResults(){
+  ['previous','current','patterns','wicks','momentum','closecheck'].forEach(id=>$ (id).textContent='Not analysed');
+  $('quality').textContent='Waiting';
+  $('signal').textContent='WAIT';
+  ['buy','sell','entry','sl','tp'].forEach(id=>$(id).textContent='—');
+  $('explanation').textContent='Upload both screenshots to begin. This free offline version checks the uploads but does not yet have a genuine AI vision model connected.';
+}
+function preview(inputId, previewId, labelId){
+  $(inputId).addEventListener('change',()=>{
+    const file=$(inputId).files[0];
+    const preview=$(previewId);
+    files[inputId]=null;
+    preview.removeAttribute('src');
+    preview.style.display='none';
+    $(labelId).textContent='Not uploaded';
+    if(!file)return;
+    if(!file.type.startsWith('image/')){
+      alert('Please select an image file.');
+      $(inputId).value='';
+      return;
+    }
+    if(file.size>10*1024*1024){
+      alert('Each image must be smaller than 10 MB.');
+      $(inputId).value='';
+      return;
+    }
+    files[inputId]=file;
+    preview.src=URL.createObjectURL(file);
+    preview.style.display='block';
+    $(labelId).textContent=file.name.length>20?file.name.slice(0,17)+'…':file.name;
+    setStatus('SCREENSHOT UPLOADED — READY');
+    clearResults();
+  });
+}
+preview('image1','preview1','file1');
+preview('image2','preview2','file2');
+
+$('analyze').addEventListener('click',async()=>{
+  const a=files.image1,b=files.image2;
+  if(!a||!b){
+    alert('Please upload both MT5 screenshots first.');
+    return;
+  }
+  $('analyze').disabled=true;
+  setStatus('CHECKING YOUR SCREENSHOTS…',true);
+  $('quality').textContent='Checking files…';
+  await new Promise(resolve=>setTimeout(resolve,900));
+  const dimensions = file => new Promise(resolve=>{
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{resolve({width:img.naturalWidth,height:img.naturalHeight});URL.revokeObjectURL(url)};
+    img.onerror=()=>{resolve(null);URL.revokeObjectURL(url)};
+    img.src=url;
+  });
+  const [da,db]=await Promise.all([dimensions(a),dimensions(b)]);
+  if(!da||!db){
+    setStatus('COULD NOT READ IMAGE');
+    $('quality').textContent='Image error';
+    $('explanation').textContent='One of the selected files could not be opened as an image. Please upload it again.';
+    $('analyze').disabled=false;
+    return;
+  }
+  $('quality').textContent=`Readable (${da.width}×${da.height}; ${db.width}×${db.height})`;
+  setStatus('SCREENSHOTS RECEIVED — AI MODEL NOT CONNECTED');
+  $('signal').textContent='WAIT';
+  ['previous','current','patterns','wicks','momentum','closecheck'].forEach(id=>$(id).textContent='Not verified');
+  ['buy','sell','entry','sl','tp'].forEach(id=>$(id).textContent='—');
+  $('explanation').textContent='Both images were uploaded and opened successfully. This browser-only version cannot reliably identify candle OHLC values, chart levels or market direction from screenshots. No BUY/SELL signal, confidence score or trade prices have been fabricated.';
+  $('analyze').disabled=false;
+});
+$('reset').addEventListener('click',()=>{
+  ['image1','image2'].forEach(id=>{ $(id).value=''; files[id]=null; });
+  ['preview1','preview2'].forEach(id=>{const img=$(id);if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);img.removeAttribute('src');img.style.display='none';});
+  $('file1').textContent='Not uploaded';$('file2').textContent='Not uploaded';
+  clearResults();setStatus('WAITING FOR SCREENSHOTS');
+  $('analyze').disabled=false;
+});
+</script>
+</body>
+</html>
