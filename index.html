@@ -56,13 +56,13 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}
 <div class="note">This uses Gemini Vision to read your screenshots. It copies FXLens logic: trend + level + pullback + RR. It can still be wrong. Never risk money you cannot afford to lose.</div>
 <footer>AI SCALPER ELITE FINAL</footer>
 <script>
-const $=id=>document.getElementById(id);const files={image1:null,image2:null};
+const $=id=>document.getElementById(id);const files={image1:null,image2:null};let savedKey='';
 const toB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(f);});
-if(localStorage.getItem('gemini_key')){$('apikey').value=localStorage.getItem('gemini_key');$('keystatus').textContent='Key saved on this phone ✅';}
-$('savekey').onclick=()=>{const k=$('apikey').value.trim();if(k.length<10){alert('Key too short, copy full key');return;}localStorage.setItem('gemini_key',k);$('keystatus').textContent='Key saved ✅';};
+try{const s=localStorage.getItem('gemini_key');if(s){$('apikey').value=s;savedKey=s;$('keystatus').textContent='Key saved on this phone ✅';}}catch(e){console.log('storage blocked, using memory only');}
+$('savekey').onclick=()=>{const k=$('apikey').value.trim();if(k.length<10){alert('Key too short, copy full key');return;}savedKey=k;try{localStorage.setItem('gemini_key',k);}catch(e){} $('keystatus').textContent='Key saved ✅';alert('Key saved ✅');};
 function prev(i,p){$(i).addEventListener('change',()=>{const f=$(i).files[0];if(!f)return;files[i]=f;const im=$(p);im.src=URL.createObjectURL(f);im.style.display='block';$('status').textContent='SCREENSHOT UPLOADED — READY';});}prev('image1','preview1');prev('image2','preview2');
 $('analyze').onclick=async()=>{
-const key=$('apikey').value.trim()||localStorage.getItem('gemini_key')||'';if(!key){alert('Paste your free Gemini key in box 00 first.');return;}
+const key=$('apikey').value.trim()||savedKey||'';if(!key){alert('Paste your free Gemini key in box 00 first.');return;}
 if(!files.image1||!files.image2){alert('Upload both screenshots.');return;}
 $('analyze').disabled=true;$('status').textContent='AI IS READING YOUR CHARTS...';$('signal').textContent='...';
 try{
