@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI SCALPER ELITE V5.1 M5</title>
+<title>AI SCALPER ELITE V5.2 M5 + CROWD</title>
 <style>
 :root{--gold:#f5c451;--bg:#090e18;--card:#131d2c;--line:#26364a;--muted:#9eacc0;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2fa;font-family:Arial,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
@@ -30,44 +30,60 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 .badgeLive{background:#123a22;color:#22c55e;border:1px solid #22c55e;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
 .badgeShot{background:#3a2a12;color:#f5c451;border:1px solid #f5c451;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
 .adviceBox{background:#1a2b1a;border:1px solid #22c55e;border-radius:10px;padding:12px;font-size:13px;line-height:1.6}
+.crowdBox{background:#1a1a2b;border:1px solid #f5c451;border-radius:10px;padding:12px}
+.crowdBar{height:14px;display:flex;border-radius:7px;overflow:hidden;margin:8px 0}
+.crowdBuy{background:#22c55e}.crowdSell{background:#ef4444}
 </style>
 </head>
 <body>
-<header><div style="font-size:34px">🧠</div><h1>AI SCALPER ELITE V5.1 M5</h1><div class="sub">M5 ONLY - FAST SIGNALS | $10 ACCOUNT | RISK $0.20</div><span class="tag" id="modeTag">MODE: BYBIT LIVE-FEED M5</span> <span id="sourceBadge" class="badgeLive">● LIVE-FEED M5</span></header>
+<header><div style="font-size:34px">🧠</div><h1>AI SCALPER ELITE V5.2 M5 + CROWD</h1><div class="sub">BOT SIGNAL + CROWD % | M5 | $10 TEST</div><span class="tag" id="modeTag">MODE: BYBIT LIVE-FEED M5</span> <span id="sourceBadge" class="badgeLive">● LIVE-FEED M5</span></header>
 <div class="card"><h2>00 - YOUR GEMINI KEY</h2><label>Gemini API Key</label><input id="apikey" type="password" placeholder="Paste NEW key here"><button id="savekey" class="secondary" type="button">SAVE MY KEY ON THIS PHONE</button><div class="small" id="keystatus">No key saved yet.</div><div class="small">Open this link in CHROME only.</div></div>
 <div class="card"><h2>01 - BROKER + MARKET + MODE</h2>
 <label>Broker</label><select id="broker"><option value="BYBIT">Bybit - Perpetual (Live Feed)</option><option value="EXNESS">Exness - Screenshot Only</option></select>
 <label>Account Type</label><select id="account"><option value="DEMO">Demo</option><option value="REAL" selected>Real - $10 Test</option></select>
 <label>Signal Mode</label><select id="signalMode"><option value="MORE" selected>MORE SIGNALS M5 - 45+ + GAP 20 - FOR $10</option><option value="SCALP">SCALP M5 - 55+ + GAP 20</option><option value="STRICT">STRICT M5 - 60+ + GAP 20</option></select>
 <label>Instrument</label><select id="symbol"><option value="BTCUSDT" selected>BTCUSDT Perp - Bitcoin (Live)</option><option value="ETHUSDT">ETHUSDT Perp - Ethereum (Live)</option><option value="XAUUSDT">XAUUSD Perp - Gold (Live on Bybit)</option><option value="EURUSD">EURUSD (Screenshot only)</option><option value="GBPUSD">GBPUSD (Screenshot only)</option><option value="USDJPY">USDJPY (Screenshot only)</option></select>
-<label>Timeframe - LOCKED TO M5</label><select id="timeframe"><option value="5" selected>M5 - FAST - Main TF</option></select>
+<label>Timeframe - M5</label><select id="timeframe"><option value="5" selected>M5 - FAST</option></select>
 <label>Balance - $10 Test</label><input id="balance" type="number" value="10">
-<label>Risk per trade in $ - 2% of $10</label><input id="riskUsd" type="number" value="0.20" step="0.01">
+<label>Risk per trade in $</label><input id="riskUsd" type="number" value="0.20" step="0.01">
 <label>Trades Today</label><input id="tradesToday" type="number" value="0" min="0" max="10">
 <label>Losses Today</label><input id="lossesToday" type="number" value="0" min="0" max="10">
 </div>
-<div class="card"><h2>🔴 LIVE MARKET PRICE - TRUST CHECK</h2>
+
+<div class="card"><h2>👥 CROWD % - FROM EXNESS APP - NEW IN V5.2</h2>
+<div class="crowdBox">
+<label>What does Exness show right now? Buy % (e.g. 60)</label><input id="crowdBuy" type="number" value="50" min="0" max="100">
+<label>Sell % (e.g. 40) - Must add to 100</label><input id="crowdSell" type="number" value="50" min="0" max="100">
+<div class="crowdBar"><div class="crowdBuy" id="crowdBuyBar" style="width:50%"></div><div class="crowdSell" id="crowdSellBar" style="width:50%"></div></div>
+<div class="small" id="crowdText">Crowd: Buy 50% / Sell 50% - Neutral</div>
+<div class="small">How to get it: Open Exness app > Open your pair > Look at bottom Buy / Sell % bar > Type those 2 numbers here BEFORE you tap ANALYSE. If you leave 50/50, bot ignores crowd.</div>
+</div></div>
+
+<div class="card"><h2>🔴 LIVE MARKET PRICE</h2>
 <div class="liveBox">
 <div class="small"><span class="dot"></span><span id="liveDotText">LIVE FROM BYBIT</span> - <span id="liveSymbol">BTCUSDT</span></div>
 <div class="livePrice" id="livePriceBig">---</div>
 <div class="liveChange" id="liveChange">---</div>
-<div class="liveMeta" id="liveMeta">Not started yet. Tap START LIVE PRICE below.</div>
-<div class="row"><span>Price Used For Analysis (Last CLOSED M5 Candle)</span><span id="closedPrice">-</span></div>
+<div class="liveMeta" id="liveMeta">Not started yet.</div>
+<div class="row"><span>Price Used For Analysis (Last CLOSED M5)</span><span id="closedPrice">-</span></div>
 <div class="row"><span>Live Price Now</span><span id="livePriceRow">-</span></div>
-<div class="row"><span>Difference (Live - Closed)</span><span id="priceDiff">-</span></div>
+<div class="row"><span>Difference</span><span id="priceDiff">-</span></div>
 </div>
 <button id="startLive" type="button">START LIVE PRICE</button>
 <button id="stopLive" class="secondary" type="button">STOP LIVE PRICE</button>
 <div class="small" id="livePrice">Live Bybit Price: -</div>
 </div>
-<div class="card" id="liveCard"><h2>02A - BYBIT LIVE CANDLES - M5 MAIN + H1 + H4 FILTER</h2><button id="fetchLive" type="button">FETCH LIVE BYBIT CANDLES M5</button><div class="small" id="liveStatus">Not fetched yet. Tap ONCE and wait.</div><div class="mtfGrid" style="margin-top:10px"><div class="mtfBox">M5 MAIN<span>BUY <b id="mtfM5Buy">-</b> SELL <b id="mtfM5Sell">-</b></span></div><div class="mtfBox">H1 FILTER<span>BUY <b id="mtfH1Buy">-</b> SELL <b id="mtfH1Sell">-</b></span></div><div class="mtfBox">H4 FILTER<span>BUY <b id="mtfH4Buy">-</b> SELL <b id="mtfH4Sell">-</b></span></div><div class="mtfBox">M15 CHECK<span>BUY <b id="mtfM15Buy">-</b> SELL <b id="mtfM15Sell">-</b></span></div></div></div>
-<div class="card" id="shotCard"><h2>02B - EXNESS SCREENSHOTS <span class="badgeShot">SCREENSHOT ONLY - NOT LIVE</span></h2><label>Screenshot 1</label><input type="file" id="image1" accept="image/jpeg,image/png,image/webp"><div class="small" id="file1Status">No file yet for Screenshot 1</div><label>Screenshot 2</label><input type="file" id="image2" accept="image/jpeg,image/png,image/webp"><div class="small" id="file2Status">No file yet for Screenshot 2</div></div>
-<div class="card"><h2>03 - TRADE ANALYSIS - M5</h2><div class="status" id="status">WAITING</div><div class="result wait" id="signal">WAIT</div>
-<div class="boxes"><div class="box"><span>BUY SCORE</span><b id="buyScore">-</b></div><div class="box"><span>SELL SCORE</span><b id="sellScore">-</b></div><div class="box"><span>GAP</span><b id="gapScore">-</b></div></div>
+<div class="card" id="liveCard"><h2>02A - BYBIT LIVE CANDLES M5</h2><button id="fetchLive" type="button">FETCH LIVE BYBIT CANDLES M5</button><div class="small" id="liveStatus">Not fetched yet.</div><div class="mtfGrid" style="margin-top:10px"><div class="mtfBox">M5 MAIN<span>BUY <b id="mtfM5Buy">-</b> SELL <b id="mtfM5Sell">-</b></span></div><div class="mtfBox">H1 FILTER<span>BUY <b id="mtfH1Buy">-</b> SELL <b id="mtfH1Sell">-</b></span></div><div class="mtfBox">H4 FILTER<span>BUY <b id="mtfH4Buy">-</b> SELL <b id="mtfH4Sell">-</b></span></div><div class="mtfBox">M15 CHECK<span>BUY <b id="mtfM15Buy">-</b> SELL <b id="mtfM15Sell">-</b></span></div></div></div>
+<div class="card" id="shotCard"><h2>02B - EXNESS SCREENSHOTS <span class="badgeShot">SCREENSHOT ONLY - NOT LIVE</span></h2><label>Screenshot 1</label><input type="file" id="image1" accept="image/jpeg,image/png,image/webp"><div class="small" id="file1Status">No file yet</div><label>Screenshot 2</label><input type="file" id="image2" accept="image/jpeg,image/png,image/webp"><div class="small" id="file2Status">No file yet</div></div>
+<div class="card"><h2>03 - TRADE ANALYSIS - M5 + CROWD</h2><div class="status" id="status">WAITING</div><div class="result wait" id="signal">WAIT</div>
+<div class="boxes"><div class="box"><span>BOT BUY</span><b id="buyScore">-</b></div><div class="box"><span>BOT SELL</span><b id="sellScore">-</b></div><div class="box"><span>GAP</span><b id="gapScore">-</b></div></div>
 <div class="scorebar"><div class="scorefill" id="buyBar" style="width:0%"></div></div><div class="scorebar"><div class="scorefill" id="sellBar" style="width:0%;background:#ef4444"></div></div>
+<div class="boxes"><div class="box"><span>CROWD BUY %</span><b id="crowdBuyOut">-</b></div><div class="box"><span>CROWD SELL %</span><b id="crowdSellOut">-</b></div><div class="box"><span>COMBINED</span><b id="combinedOut">-</b></div></div>
+<div class="crowdBar"><div class="crowdBuy" id="crowdBuyBar2" style="width:50%"></div><div class="crowdSell" id="crowdSellBar2" style="width:50%"></div></div>
 <div class="row"><span>Source Label</span><span id="analysisType">-</span></div>
 <div class="row"><span>Signal Mode / Threshold / Gap</span><span id="modeRow">-</span></div>
 <div class="row"><span>Strength + Exit Plan</span><span id="strengthRow">-</span></div>
+<div class="row"><span>Crowd Check</span><span id="crowdRow">-</span></div>
 <div class="row"><span>Trend MTF</span><span id="trend">-</span></div>
 <div class="row"><span>ADX</span><span id="adxRow">-</span></div>
 <div class="row"><span>RSI / MACD / VWAP</span><span id="indRow">-</span></div>
@@ -76,19 +92,19 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 <div class="row"><span>Confidence</span><span id="confidence">-</span></div>
 <div class="row"><span>Entry</span><span id="entry">-</span></div>
 <div class="row"><span>Stop Loss</span><span id="sl">-</span></div>
-<div class="row"><span>Take Profit 1 - EXIT FAST IF WEAK</span><span id="tp1">-</span></div>
-<div class="row"><span>Final Take Profit - ONLY IF STRONG</span><span id="tp2">-</span></div>
+<div class="row"><span>Take Profit 1</span><span id="tp1">-</span></div>
+<div class="row"><span>Final Take Profit</span><span id="tp2">-</span></div>
 <div class="row"><span>RR Ratio</span><span id="rr">-</span></div>
-<div class="row"><span>Quantity for $10 Risk $0.20</span><span id="qty">-</span></div>
+<div class="row"><span>Quantity for $10</span><span id="qty">-</span></div>
 <div class="row"><span>Expected duration</span><span id="duration">-</span></div>
 <div class="row"><span>Order Block</span><span id="obInfo">-</span></div>
 <div class="row"><span>Pattern</span><span id="pattern">-</span></div>
 <p class="small" id="explanation">Fetch live Bybit candles OR upload screenshots.</p>
-<div class="adviceBox" id="adviceBox">🧠 <b>COACH ADVICE:</b> <span id="adviceText">M5 is fast. Wait for M5 candle to CLOSE, then FETCH, then ANALYSE. Do not trade on forming candle.</span></div>
+<div class="adviceBox"><b>COACH ADVICE:</b> <span id="adviceText">M5 + Crowd. If both agree, trade. If they fight, WAIT.</span></div>
 <p class="small" id="warn"></p></div>
 <button id="analyze" type="button">ANALYSE MARKET PROPERLY</button><button id="reset" class="secondary" type="button">RESET</button>
-<div class="card"><h2>04 - M5 RULES FOR $10</h2><p class="small">M5 ONLY. Main TF = M5. H1/H4 = filter only, not block.<br>ADX 15+ for M5. Confluence 3+. GAP 20+.<br>BUY 23 / SELL 5 = WAIT. BUY 42 / SELL 21 = WEAK - EXIT FAST AT TP1.<br>BUY 60+ = STRONG - Hold to TP2.<br>Breakdown: M5 close below Support = SELL fast.<br>Max 2 trades/day on $10. After 1 loss, STOP and send screenshot.</p></div>
-<div class="note">Never risk money you cannot afford to lose. $10 test = $0.20 risk per trade.</div><footer>AI SCALPER ELITE V5.1 M5 - $10 TEST</footer>
+<div class="card"><h2>04 - CROWD RULES V5.2</h2><p class="small">Bot BUY + Crowd Buy 60%+ = CONFIRMED BUY ✅<br>Bot SELL + Crowd Sell 60%+ = CONFIRMED SELL ✅<br>Bot BUY + Crowd Sell 60%+ = FIGHT ⚠️ - WAIT, crowd against bot<br>Bot SELL + Crowd Buy 60%+ = FIGHT ⚠️ - Crowd buying falling price, WAIT<br>Crowd 50/50 = Bot ignores crowd, uses candles only<br>Example you wanted: Bot BUY 60 + Crowd Buy 60 = CONFIRMED, you Buy.</p></div>
+<div class="note">Never risk money you cannot afford to lose. $10 test = $0.20 risk.</div><footer>AI SCALPER ELITE V5.2 M5 + CROWD</footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -96,12 +112,24 @@ let savedKey=''; let files={image1:null,image2:null}; let liveCandles={}; let la
 function getThreshold(){let m=$('signalMode').value;if(m==='MORE')return 45;if(m==='SCALP')return 55;return 60;}
 function setStatus(m){$('status').textContent=m;}
 function saveKeyToStorage(k){let ok=false,msg='';try{localStorage.setItem('gemini_key',k);if(localStorage.getItem('gemini_key')===k)ok=true;}catch(e){msg='localStorage blocked';}if(!ok){try{document.cookie='gemini_key='+encodeURIComponent(k)+'; max-age=31536000; path=/';ok=true;}catch(e2){msg='Cookie also blocked';}}return{ok,msg};}
-function loadKey(){let v='';try{v=localStorage.getItem('gemini_key')||'';}catch(e){}if(!v){try{let m=document.cookie.match(/(?:^|; )gemini_key=([^;]*)/);if(m)v=decodeURIComponent(m[1]);}catch(e){}}if(v){savedKey=v;$('apikey').value=v;$('keystatus').textContent='Key found - '+v.length+' chars.';$('keystatus').className='small ok';}else{$('keystatus').textContent='No key saved yet. Paste key + tap SAVE.';$('keystatus').className='small fail';}}
-$('savekey').onclick=()=>{const k=$('apikey').value.trim();if(k.length<20){$('keystatus').textContent='Key too short';$('keystatus').className='small fail';alert('Paste complete key');return;}savedKey=k;const r=saveKeyToStorage(k);if(r.ok){$('keystatus').textContent='SAVED! '+k.length+' chars.';$('keystatus').className='small ok';}else{$('keystatus').textContent='SAVE FAILED: '+r.msg;$('keystatus').className='small fail';}};
+function loadKey(){let v='';try{v=localStorage.getItem('gemini_key')||'';}catch(e){}if(!v){try{let m=document.cookie.match(/(?:^|; )gemini_key=([^;]*)/);if(m)v=decodeURIComponent(m[1]);}catch(e){}}if(v){savedKey=v;$('apikey').value=v;$('keystatus').textContent='Key found - '+v.length+' chars.';$('keystatus').className='small ok';}else{$('keystatus').textContent='No key saved yet.';$('keystatus').className='small fail';}}
+$('savekey').onclick=()=>{const k=$('apikey').value.trim();if(k.length<20){$('keystatus').textContent='Key too short';$('keystatus').className='small fail';alert('Paste complete key');return;}savedKey=k;const r=saveKeyToStorage(k);if(r.ok){$('keystatus').textContent='SAVED! '+k.length+' chars.';$('keystatus').className='small ok';}else{$('keystatus').textContent='SAVE FAILED';$('keystatus').className='small fail';}};
 $('apikey').addEventListener('input',()=>{const k=$('apikey').value.trim();if(k.length>30){savedKey=k;}});
 $('broker').onchange=()=>{const b=$('broker').value;$('modeTag').textContent=b==='BYBIT'?'MODE: BYBIT LIVE-FEED M5':'MODE: EXNESS SCREENSHOT';$('liveCard').style.display=b==='BYBIT'?'block':'none';$('sourceBadge').textContent=b==='BYBIT'?'● LIVE-FEED M5':'○ SCREENSHOT - NOT LIVE';$('sourceBadge').className=b==='BYBIT'?'badgeLive':'badgeShot';};
 $('broker').onchange();
 $('symbol').addEventListener('change',()=>{$('liveSymbol').textContent=$('symbol').value;});
+function updateCrowdUI(){let b=parseFloat($('crowdBuy').value)||50;let s=parseFloat($('crowdSell').value)||50;let tot=b+s;if(tot!==100&&tot>0){s=100-b;$('crowdSell').value=s;} $('crowdBuyBar').style.width=b+'%';$('crowdSellBar').style.width=s+'%';$('crowdBuyBar2').style.width=b+'%';$('crowdSellBar2').style.width=s+'%';$('crowdText').textContent='Crowd: Buy '+b+'% / Sell '+s+'% - '+(b>=60?'Crowd Buying':s>=60?'Crowd Selling':'Neutral');$('crowdBuyOut').textContent=b+'%';$('crowdSellOut').textContent=s+'%';}
+$('crowdBuy').addEventListener('input',updateCrowdUI);$('crowdSell').addEventListener('input',updateCrowdUI);
+function getCrowdCheck(botSignal){
+let b=parseFloat($('crowdBuy').value)||50;let s=parseFloat($('crowdSell').value)||50;
+if(b===50&&s===50)return{label:'NO CROWD - Bot only',detail:'You left 50/50, so bot uses candles only.'};
+if(botSignal==='WAIT')return{label:'WAIT - No trade',detail:'Bot says WAIT, crowd does not matter.'};
+if(botSignal==='BUY'&&b>=60)return{label:'✅ CONFIRMED BUY',detail:'Bot BUY + Crowd Buy '+b+'% agree - Trade it, this is what you wanted.'};
+if(botSignal==='SELL'&&s>=60)return{label:'✅ CONFIRMED SELL',detail:'Bot SELL + Crowd Sell '+s+'% agree - Trade it.'};
+if(botSignal==='BUY'&&s>=60)return{label:'⚠️ FIGHT - WAIT',detail:'Bot BUY but Crowd Sell '+s+'% against you - Crowd may be right, WAIT or tiny lot.'};
+if(botSignal==='SELL'&&b>=60)return{label:'⚠️ FIGHT - WAIT',detail:'Bot SELL but Crowd Buy '+b+'% against you - Crowd buying a falling price, often wrong, WAIT.'};
+return{label:'NEUTRAL - Bot only',detail:'Crowd '+b+'/'+s+' neutral, follow bot.'};
+}
 async function fetchLivePriceOnce(){
 let sym=$('symbol').value;if(['EURUSD','GBPUSD','USDJPY'].includes(sym)){$('liveMeta').textContent='Forex has no Bybit live price.';return;}
 try{let res=await fetch('https://api.bybit.com/v5/market/tickers?category=linear&symbol='+sym);let j=await res.json();let t=j.result&&j.result.list&&j.result.list[0];if(!t)throw new Error('No ticker');let price=parseFloat(t.lastPrice);let chg=parseFloat(t.price24hPcnt)*100;lastLivePrice=price;$('livePriceBig').textContent=price.toFixed(2);$('liveChange').textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% (24h)  |  High '+parseFloat(t.highPrice24h).toFixed(2)+'  Low '+parseFloat(t.lowPrice24h).toFixed(2);$('liveChange').style.color=chg>=0?'#22c55e':'#ef4444';$('livePriceRow').textContent=price.toFixed(2);$('livePrice').textContent='Live Bybit Price: '+price.toFixed(2);let now=new Date();$('liveMeta').textContent='Updated: '+now.toLocaleTimeString()+' - From Bybit Official API.';if(lastClosedPrice>0){let diff=price-lastClosedPrice;$('closedPrice').textContent=lastClosedPrice.toFixed(2);$('priceDiff').textContent=(diff>=0?'+':'')+diff.toFixed(2)+' ('+(diff/lastClosedPrice*100).toFixed(3)+'%)';}}catch(e){$('liveMeta').textContent='Live price error: '+e.message;}
@@ -122,14 +150,15 @@ if(score>=55)return{label:'MEDIUM '+signal,exit:'Take TP1, move SL to Entry, hal
 if(score>=40&&gap>=20)return{label:'WEAK '+signal+' - EXIT FAST',exit:'EXIT FAST AT TP1 ONLY'};
 return{label:signal,exit:'Take TP1'};
 }
-function getAdvice(r){
+function getAdvice(r,crowd){
 let trades=parseInt($('tradesToday').value)||0;let losses=parseInt($('lossesToday').value)||0;
-if(losses>=1)return'🛑 STOP. You already lost 1 on $10. Do not revenge trade. Send me screenshot, we check together.';
-if(trades>=2)return'🛑 STOP. 2 trades done on $10 today. Stop.';
-if(r.signal==='WAIT')return'✅ Good WAIT on M5. M5 gives many chances, wait for next closed candle.';
-if(r.strength.label.includes('WEAK'))return'⚠️ WEAK M5 signal. Smallest lot, EXIT FAST at TP1. If scared, SKIP.';
-if(r.strength.label.includes('STRONG'))return'✅ STRONG M5 signal. You can trade $0.20 risk, set SL, do NOT chase if price far from Entry.';
-return'Check live price vs Entry. If far, WAIT for pullback.';
+if(losses>=1)return'🛑 STOP. You already lost 1 on $10. Send screenshot.';
+if(trades>=2)return'🛑 STOP. 2 trades done today.';
+if(r.signal==='WAIT')return'✅ WAIT on M5. Wait for next closed candle.';
+if(crowd.label.includes('FIGHT'))return'⚠️ FIGHT: Bot and Crowd disagree. DO NOT trade big. WAIT for them to agree.';
+if(crowd.label.includes('CONFIRMED'))return'✅ CONFIRMED: Bot + Crowd agree. This is your best trade. $0.20 risk, set SL.';
+if(r.strength.label.includes('WEAK'))return'⚠️ WEAK. EXIT FAST at TP1.';
+return'Check live price vs Entry. If far, WAIT.';
 }
 function analyseCandles(allCandles){
 let candles=allCandles.slice(0,-1);
@@ -171,10 +200,9 @@ if(pullbackSell){sell+=6;reasons.push('Pullback to EMA50');}
 if(last.c>lastVwap){buy+=5;reasons.push('Price > VWAP');}else{sell+=5;reasons.push('Price < VWAP');}
 if(lastRsi>50&&lastRsi<68){buy+=6;reasons.push('RSI Bullish');}if(lastRsi<50&&lastRsi>32){sell+=6;reasons.push('RSI Bearish');}
 if(lastMacd>0){buy+=5;reasons.push('MACD Bull');}else{sell+=5;reasons.push('MACD Bear');}
-// M5 ADX - 15+ is enough for M5, not 20+
-if(lastAdx>=15&&lastPlus>lastMinus){buy+=7;reasons.push('ADX '+lastAdx.toFixed(1)+' M5 Trend Up');}
-else if(lastAdx>=15&&lastMinus>lastPlus){sell+=7;reasons.push('ADX '+lastAdx.toFixed(1)+' M5 Trend Down');}
-else{reasons.push('ADX '+lastAdx.toFixed(1)+' Weak');}
+if(lastAdx>=15&&lastPlus>lastMinus){buy+=7;reasons.push('ADX M5 Up');}
+else if(lastAdx>=15&&lastMinus>lastPlus){sell+=7;reasons.push('ADX M5 Down');}
+else{reasons.push('ADX Weak');}
 if(bosUp){buy+=10;reasons.push('BOS Up');}if(bosDown){sell+=10;reasons.push('BOS Down');}
 if(chochUp){buy+=8;reasons.push('CHOCH Up');}if(chochDown){sell+=8;reasons.push('CHOCH Down');}
 if(fvgUp){buy+=6;reasons.push('Bullish FVG');}if(fvgDown){sell+=6;reasons.push('Bearish FVG');}
@@ -197,7 +225,6 @@ if(obValidSell){sell+=14;reasons.push(obSell.reason+' = VALID');strategy='OB + F
 if(!obValidBuy&&!obValidSell)reasons.push('No valid OB');
 let buyConf=[bosUp,chochUp,fvgUp,sweepLow,bullEngulf,morningStar,pLast.hammer,obValidBuy].filter(Boolean).length;
 let sellConf=[bosDown,chochDown,fvgDown,sweepHigh,bearEngulf,eveningStar,pLast.shoot,obValidSell].filter(Boolean).length;
-// M5 needs 3 confluences, not 4
 if(buyConf>=3){buy+=6;reasons.push('Confluence x'+buyConf);}
 if(sellConf>=3){sell+=6;reasons.push('Confluence x'+sellConf);}
 if(sweepLow&&(bullEngulf||pLast.hammer)){strategy='Sweep + Reclaim BUY M5';}
@@ -210,9 +237,8 @@ else if(buy>=40&&buy>sell&&gap>=20&&buy>=(sell*1.8||0)){signal='BUY';reasons.pus
 else if(sell>=40&&sell>buy&&gap>=20&&sell>=(buy*1.8||0)){signal='SELL';reasons.push('WEAK SELL M5');}
 else if(Math.max(buy,sell)>=thr&&gap<20){gapFail=true;reasons.push('GAP TOO SMALL');}
 else if(Math.max(buy,sell)<40){reasons.push('TOO WEAK both below 40');}
-// M5 BREAKDOWN FAST RULE - if BOS Down + close below support, force SELL even if score a bit low
-if(signal==='WAIT'&&bosDown&&last.c<rangeLow+lastAtr*0.2&&sell>=35&&sell>buy){signal='SELL';reasons.push('M5 BREAKDOWN FAST: BOS Down + Close below Support - SELL now');}
-if(signal==='WAIT'&&bosUp&&last.c>rangeHigh-lastAtr*0.2&&buy>=35&&buy>sell){signal='BUY';reasons.push('M5 BREAKOUT FAST: BOS Up + Close above Resistance - BUY now');}
+if(signal==='WAIT'&&bosDown&&last.c<rangeLow+lastAtr*0.2&&sell>=35&&sell>buy){signal='SELL';reasons.push('M5 BREAKDOWN FAST');}
+if(signal==='WAIT'&&bosUp&&last.c>rangeHigh-lastAtr*0.2&&buy>=35&&buy>sell){signal='BUY';reasons.push('M5 BREAKOUT FAST');}
 if(signal!=='WAIT'){let sc=signal==='BUY'?buy:sell;strength=getStrength(sc,gap,signal);}
 let support=rangeLow,resistance=rangeHigh,atrVal=lastAtr||last.c*0.002;
 let entry,sl,tp1,tp2,rr=0;
@@ -220,25 +246,28 @@ if(signal==='BUY'){entry=last.c;sl=Math.min(support,last.c-atrVal*1.5);if(obBuy.
 else if(signal==='SELL'){entry=last.c;sl=Math.max(resistance,last.c+atrVal*1.5);if(obSell.invalidation)sl=Math.max(sl,obSell.invalidation+atrVal*0.2);tp1=entry-(sl-entry);tp2=entry-(sl-entry)*2.2;rr=2.2;}
 return{buy:Math.min(100,buy),sell:Math.min(100,sell),signal,entry,sl,tp1,tp2,rr,reasons,lastRsi,lastAdx,lastMacd,lastVwap,support,resistance,obValidBuy,obValidSell,lastPrice:last.c,atr:atrVal,threshold:thr,strategy,gap,gapFail,premLabel,strength,buyConf,sellConf};
 }
-function calcQty(entry,sl){let risk=parseFloat($('riskUsd').value)||0.20;let dist=Math.abs(entry-sl);if(!dist)return'-';let qty=risk/dist;let sym=$('symbol').value;let min=(sym==='XAUUSD'||sym==='XAUUSDT')?0.01:0.001;let display=qty.toFixed(5);if(qty<min)display+=' - Below min '+min+' - use min, risk $'+(min*dist).toFixed(2);return display+' (Risk $'+risk.toFixed(2)+')';}
+function calcQty(entry,sl){let risk=parseFloat($('riskUsd').value)||0.20;let dist=Math.abs(entry-sl);if(!dist)return'-';let qty=risk/dist;let sym=$('symbol').value;let min=(sym==='XAUUSD'||sym==='XAUUSDT')?0.01:0.001;let display=qty.toFixed(5);if(qty<min)display+=' - Below min '+min;return display+' (Risk $'+risk.toFixed(2)+')';}
 function renderLiveResult(r,mtf,sourceLabel){
+updateCrowdUI();let crowd=getCrowdCheck(r.signal);
 $('buyScore').textContent=Math.round(r.buy)+'/100';$('sellScore').textContent=Math.round(r.sell)+'/100';$('gapScore').textContent=Math.round(r.gap)+' '+(r.gap>=20?'✅ CLEAR':'❌ TOO CLOSE');$('gapScore').style.color=r.gap>=20?'#22c55e':'#ef4444';
 $('buyBar').style.width=r.buy+'%';$('sellBar').style.width=r.sell+'%';
 let sig=r.signal;
 $('signal').textContent=sig==='WAIT'?'WAIT':r.strength.label+' '+Math.max(Math.round(r.buy),Math.round(r.sell))+'%';$('signal').className='result '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'wait');
+$('combinedOut').textContent=crowd.label;
 $('trend').textContent=mtf;$('modeRow').textContent=$('signalMode').value+' - Need '+r.threshold+'+ + GAP 20+ M5';$('strengthRow').textContent=r.strength.label+' - '+r.strength.exit;
-$('adxRow').textContent='ADX '+r.lastAdx.toFixed(1)+' '+(r.lastAdx>=15?'M5 Trend OK':'Weak');$('indRow').textContent='RSI '+r.lastRsi.toFixed(1)+' | MACD '+(r.lastMacd>=0?'Bull':'Bear')+' | VWAP '+r.lastVwap.toFixed(2);
+$('crowdRow').textContent=crowd.label+' - '+crowd.detail;
+$('adxRow').textContent='ADX '+r.lastAdx.toFixed(1);$('indRow').textContent='RSI '+r.lastRsi.toFixed(1)+' | MACD '+(r.lastMacd>=0?'Bull':'Bear')+' | VWAP '+r.lastVwap.toFixed(2);
 $('strategyName').textContent=r.strategy||'-';
 $('ordertype').textContent=sig==='BUY'?'Buy Limit':sig==='SELL'?'Sell Limit':'Wait';
 $('confidence').textContent=Math.max(Math.round(r.buy),Math.round(r.sell))+'%';$('rr').textContent=sig==='WAIT'?'-':'1:'+r.rr.toFixed(1);
 $('entry').textContent=sig==='WAIT'?'-':r.entry.toFixed(2);$('sl').textContent=sig==='WAIT'?'-':r.sl.toFixed(2);
 $('tp1').textContent=sig==='WAIT'?'-':r.tp1.toFixed(2);$('tp2').textContent=sig==='WAIT'?'-':r.tp2.toFixed(2);
 $('qty').textContent=sig==='WAIT'?'-':calcQty(r.entry,r.sl);
-$('duration').textContent=sig==='WAIT'?'-':(r.strength.label.includes('WEAK')?'WEAK: Exit fast at TP1, 5-15 min':'M5: 15-45 min');$('obInfo').textContent=r.obValidBuy?'VALID BULL OB M5':r.obValidSell?'VALID BEAR OB M5':'NO VALID OB';
-$('pattern').textContent=r.reasons.join(' | ');$('explanation').textContent='['+sourceLabel+'] V5.1 M5 ['+$('signalMode').value+'] '+r.strength.label+' - '+r.strength.exit+'. BUY '+Math.round(r.buy)+' vs SELL '+Math.round(r.sell)+' = GAP '+Math.round(r.gap)+'. '+r.reasons.join('. ');
-$('adviceText').textContent=getAdvice(r);
-$('warn').textContent=sig==='WAIT'?'WAIT - M5 says NO. Wait for next M5 candle.':(r.strength.label.includes('WEAK')?'WEAK - EXIT FAST AT TP1 ONLY.':'Verify on Bybit. $0.20 risk only.');
-setStatus(sig==='WAIT'?'NO QUALIFIED SETUP - WAIT M5':'ANALYSIS DONE - '+r.strength.label);$('analysisType').textContent=sourceLabel;
+$('duration').textContent=sig==='WAIT'?'-':(r.strength.label.includes('WEAK')?'WEAK: Exit fast at TP1':'M5: 15-45 min');$('obInfo').textContent=r.obValidBuy?'VALID BULL OB':r.obValidSell?'VALID BEAR OB':'NO VALID OB';
+$('pattern').textContent=r.reasons.join(' | ');$('explanation').textContent='['+sourceLabel+'] V5.2 M5 + CROWD ['+$('signalMode').value+'] '+r.strength.label+' - '+crowd.label+'. Bot BUY '+Math.round(r.buy)+' vs SELL '+Math.round(r.sell)+' GAP '+Math.round(r.gap)+'. Crowd Buy '+$('crowdBuy').value+'% Sell '+$('crowdSell').value+'%. '+crowd.detail+'. '+r.reasons.join('. ');
+$('adviceText').textContent=getAdvice(r,crowd);
+$('warn').textContent=sig==='WAIT'?'WAIT - M5 says NO.':(crowd.label.includes('FIGHT')?'⚠️ FIGHT - Bot and Crowd disagree, WAIT.':(crowd.label.includes('CONFIRMED')?'✅ CONFIRMED - Bot + Crowd agree, you can trade $0.20.':'Verify on Bybit.'));
+setStatus(sig==='WAIT'?'NO QUALIFIED SETUP - WAIT M5':'ANALYSIS DONE - '+r.strength.label+' | '+crowd.label);$('analysisType').textContent=sourceLabel;
 }
 function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
 async function fetchKline(sym,interval,limit=500){const url='https://api.bybit.com/v5/market/kline?category=linear&symbol='+sym+'&interval='+interval+'&limit='+limit;const res=await fetch(url);const j=await res.json();if(j.retCode!==0)throw new Error('Bybit error: '+(j.retMsg||''));return j.result.list.reverse().map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]}));}
@@ -252,7 +281,7 @@ const m5=await fetchKline(sym,'5');await sleep(600);
 const h1=await fetchKline(sym,'60');await sleep(600);
 const h4=await fetchKline(sym,'240');await sleep(600);
 const m15=await fetchKline(sym,'15');
-liveCandles={};liveCandles['5']=m5;liveCandles['60']=h1;liveCandles['240']=h4;liveCandles['15']=m15;liveCandles['5']=m5;
+liveCandles={};liveCandles['5']=m5;liveCandles['60']=h1;liveCandles['240']=h4;liveCandles['15']=m15;
 let main=m5;let closed=main.slice(0,-1);lastClosedPrice=closed[closed.length-1].c;
 let sM5=analyseCandles(m5),sH1=analyseCandles(h1),sH4=analyseCandles(h4),sM15=analyseCandles(m15);
 $('mtfM5Buy').textContent=Math.round(sM5.buy);$('mtfM5Sell').textContent=Math.round(sM5.sell);
@@ -271,4 +300,50 @@ async function setupFile(id,statusId){
 $(id).addEventListener('change',async()=>{
 let f=$(id).files[0];
 if(!f){$(statusId).textContent='No file chosen';return;}
-$(statusId).textContent='Reading '+f.name
+$(statusId).textContent='Reading '+f.name+' ...';
+try{let du=await fileToDataURL(f);let comma=du.indexOf(',');let base64=du.slice(comma+1);files[id]={mimeType:f.type||'image/jpeg',data:base64};$(statusId).textContent='UPLOADED: '+f.name+' - SCREENSHOT ONLY';$(statusId).className='small ok';setStatus('Screenshot uploaded');}catch(e){$(statusId).textContent='FAILED: '+e.message;$(statusId).className='small fail';}
+});
+}
+setupFile('image1','file1Status');setupFile('image2','file2Status');
+$('analyze').onclick=async()=>{
+const broker=$('broker').value;const key=$('apikey').value.trim()||savedKey;const thr=getThreshold();
+if(!key){alert('Paste Gemini key first');return;}
+if(broker==='BYBIT'){
+const tf='5';
+if(!liveCandles[tf]){alert('Tap FETCH LIVE BYBIT CANDLES M5 first');return;}
+const main=liveCandles[tf];const r=analyseCandles(main);
+const h4=analyseCandles(liveCandles['240']);const h1=analyseCandles(liveCandles['60']);
+let mtf='M5 B'+Math.round(r.buy)+' S'+Math.round(r.sell)+' | H1 B'+Math.round(h1.buy)+' S'+Math.round(h1.sell)+' | H4 B'+Math.round(h4.buy)+' S'+Math.round(h4.sell)+' | M5 MAIN';
+renderLiveResult(r,mtf,'LIVE-FEED M5 (Bybit) - REAL TIME');return;
+}else{
+if(!files.image1||!files.image2){alert('Upload both screenshots');return;}
+setStatus('AI READING SCREENSHOTS - M5 + CROWD...');
+try{
+const promptText='You are M5 scalper + crowd. Analyse BOTH screenshots for '+$('symbol').value+'. THIS IS SCREENSHOT, NOT LIVE. Timeframe M5. Crowd from user: Buy '+$('crowdBuy').value+'% Sell '+$('crowdSell').value+'%. Mode='+$('signalMode').value+' Threshold='+thr+' + GAP 20 + ADX 15+ + Confluence 3+. If Bot BUY + Crowd Buy 60%+ = CONFIRMED BUY. If Bot SELL + Crowd Sell 60%+ = CONFIRMED SELL. If they fight = FIGHT WAIT. WEAK 40+ gap 20+ = WEAK EXIT FAST. Engine: EMA,RSI,MACD,VWAP,ADX,ATR,BOS,CHOCH,FVG,sweep,support/resistance,premium/discount. Return ONLY JSON with signal, buy_score, sell_score, confidence, order_type, entry, stop_loss, tp1, tp2, trend, rr, duration, ob, pattern, explanation, advice.';
+let part1={text:promptText};let part2={inlineData:{mimeType:files.image1.mimeType,data:files.image1.data}};let part3={inlineData:{mimeType:files.image2.mimeType,data:files.image2.data}};let parts=[part1,part2,part3];
+let resp=null,data=null;
+for(let model of ['gemini-2.5-flash','gemini-2.0-flash']){resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0.2,responseMimeType:'application/json'}})});data=await resp.json();if(resp.ok)break;}
+if(!resp.ok)throw new Error(data?.error?.message||'Gemini error');
+const ans=data.candidates[0].content.parts.map(p=>p.text).join('');const start=ans.indexOf('{');const end=ans.lastIndexOf('}');const j=JSON.parse(ans.slice(start,end+1));
+let bs=j.buy_score||0, ss=j.sell_score||0, gap=Math.abs(bs-ss);
+let sig=(j.signal||'WAIT').toUpperCase();let strengthLabel='NO TRADE';
+if(Math.max(bs,ss)>=thr&&gap>=20){strengthLabel= Math.max(bs,ss)>=60?'STRONG '+sig:Math.max(bs,ss)>=55?'MEDIUM '+sig:sig;}
+else if(Math.max(bs,ss)>=40&&gap>=20&&Math.max(bs,ss)>=Math.min(bs,ss)*1.8){strengthLabel='WEAK '+sig+' - EXIT FAST';}
+else sig='WAIT';
+let crowd=getCrowdCheck(sig);
+$('signal').textContent=sig==='WAIT'?'WAIT':strengthLabel+' '+Math.max(bs,ss)+'%';$('signal').className='result '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'wait');
+$('buyScore').textContent=bs+'/100';$('sellScore').textContent=ss+'/100';$('gapScore').textContent=gap+' '+(gap>=20?'✅ CLEAR':'❌ TOO CLOSE');$('buyBar').style.width=bs+'%';$('sellBar').style.width=ss+'%';
+$('combinedOut').textContent=crowd.label;$('crowdRow').textContent=crowd.label+' - '+crowd.detail;
+$('trend').textContent=j.trend||'-';$('modeRow').textContent=$('signalMode').value+' - Need '+thr+'+ + GAP 20+ M5';$('strengthRow').textContent=strengthLabel;$('adxRow').textContent='See explanation';$('indRow').textContent='See explanation';$('ordertype').textContent=j.order_type||'-';$('confidence').textContent=(j.confidence||0)+'%';
+$('rr').textContent=j.rr||'-';$('entry').textContent=j.entry||'-';$('sl').textContent=j.stop_loss||'-';$('tp1').textContent=j.tp1||'-';$('tp2').textContent=j.tp2||'-';$('duration').textContent=j.duration||'-';$('obInfo').textContent=j.ob||'-';$('pattern').textContent=j.pattern||'-';$('explanation').textContent='[SCREENSHOT] V5.2 M5 + CROWD '+strengthLabel+' '+crowd.label+' Bot BUY '+bs+' SELL '+ss+' GAP '+gap+'. Crowd Buy '+$('crowdBuy').value+'% Sell '+$('crowdSell').value+'%. '+(j.explanation||'');
+$('adviceText').textContent=j.advice||crowd.detail;
+$('analysisType').textContent='SCREENSHOT (Exness) - NOT LIVE';$('warn').textContent=sig==='WAIT'?'WAIT.':crowd.label;
+setStatus(sig==='WAIT'?'NO QUALIFIED SETUP - WAIT [SCREENSHOT]':'ANALYSIS DONE - '+strengthLabel+' | '+crowd.label);
+}catch(e){setStatus('ANALYSIS ERROR');$('explanation').textContent=e.message;}
+}
+};
+$('reset').onclick=()=>{liveCandles={};files={image1:null,image2:null};$('file1Status').textContent='No file yet';$('file2Status').textContent='No file yet';$('signal').textContent='WAIT';$('signal').className='result wait';};
+updateCrowdUI();loadKey();
+</script>
+</body>
+                                              </html>
