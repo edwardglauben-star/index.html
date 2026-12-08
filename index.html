@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI SCALPER ELITE V2.4</title>
+<title>AI SCALPER ELITE V2.5</title>
 <style>
 :root{--gold:#f5c451;--bg:#090e18;--card:#131d2c;--line:#26364a;--muted:#9eacc0;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2fa;font-family:Arial,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
@@ -22,7 +22,7 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 </style>
 </head>
 <body>
-<header><div style="font-size:34px">🥇</div><h1>AI SCALPER ELITE V2.4</h1><div class="sub">BYBIT LIVE: BTC + ETH + XAUUSD | EXNESS SCREENSHOT</div><span class="tag" id="modeTag">MODE: BYBIT LIVE-FEED</span></header>
+<header><div style="font-size:34px">🥇</div><h1>AI SCALPER ELITE V2.5</h1><div class="sub">BYBIT LIVE: BTC + ETH + XAUUSD | EXNESS SCREENSHOT</div><span class="tag" id="modeTag">MODE: BYBIT LIVE-FEED</span></header>
 
 <div class="card"><h2>00 - YOUR GEMINI KEY</h2><label>Gemini API Key</label><input id="apikey" type="password" placeholder="Paste NEW key here"><button id="savekey" class="secondary" type="button">SAVE MY KEY ON THIS PHONE</button><div class="small" id="keystatus">No key saved yet.</div><div class="small">Open this link in CHROME only. WhatsApp browser will not save the key.</div></div>
 
@@ -30,7 +30,7 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 <label>Broker</label><select id="broker"><option value="BYBIT">Bybit - Perpetual (Live Feed)</option><option value="EXNESS">Exness - Screenshot Only</option></select>
 <label>Account Type</label><select id="account"><option value="DEMO">Demo</option><option value="REAL">Real - Smallest risk</option></select>
 <label>Signal Mode</label><select id="signalMode"><option value="STRICT">STRICT - 60%+ only, safer</option><option value="SCALP" selected>SCALP - 55%+, more signals, half lot</option></select>
-<label>Instrument</label><select id="symbol"><option value="BTCUSDT">BTCUSDT Perp - Bitcoin (Live)</option><option value="ETHUSDT">ETHUSDT Perp - Ethereum (Live)</option><option value="XAUUSD" selected>XAUUSD Perp - Gold (Live on Bybit)</option><option value="EURUSD">EURUSD (Screenshot only)</option><option value="GBPUSD">GBPUSD (Screenshot only)</option><option value="USDJPY">USDJPY (Screenshot only)</option></select>
+<label>Instrument</label><select id="symbol"><option value="BTCUSDT">BTCUSDT Perp - Bitcoin (Live)</option><option value="ETHUSDT">ETHUSDT Perp - Ethereum (Live)</option><option value="XAUUSDT" selected>XAUUSD Perp - Gold (Live on Bybit)</option><option value="EURUSD">EURUSD (Screenshot only)</option><option value="GBPUSD">GBPUSD (Screenshot only)</option><option value="USDJPY">USDJPY (Screenshot only)</option></select>
 <label>Timeframe</label><select id="timeframe"><option value="5">M5</option><option value="15" selected>M15</option><option value="60">H1</option><option value="240">H4</option></select>
 <label>Balance</label><input id="balance" type="number" placeholder="e.g. 1.22">
 <label>Risk per trade in $</label><input id="riskUsd" type="number" value="0.20" step="0.01">
@@ -59,7 +59,7 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 <p class="small" id="explanation">Fetch live Bybit candles OR upload screenshots.</p><p class="small" id="warn"></p></div>
 <button id="analyze" type="button">ANALYSE MARKET PROPERLY</button><button id="reset" class="secondary" type="button">RESET</button>
 <div class="card"><h2>04 - SAFETY RULES</h2><p class="small">STRICT 60+ / SCALP 55+ or WAIT<br>OB valid ONLY if Displacement + BOS/CHOCH + Fresh + Not Mitigated + Clear Invalidation<br>Entry ONLY at pullback, never chase. RR 1:2 min.<br>SCALP = HALF LOT. No auto-trading. Analyst only.</p></div>
-<div class="note">Never risk money you cannot afford to lose. Start Demo / smallest risk on Real.</div><footer>AI SCALPER ELITE V2.4</footer>
+<div class="note">Never risk money you cannot afford to lose. Start Demo / smallest risk on Real.</div><footer>AI SCALPER ELITE V2.5</footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -112,7 +112,7 @@ if(buy>=thr&&buy>sell){signal='BUY';entry=last.c;sl=Math.min(support,last.c-atrV
 else if(sell>=thr&&sell>buy){signal='SELL';entry=last.c;sl=Math.max(resistance,last.c+atrVal*1.5);tp1=entry-(sl-entry);tp2=entry-(sl-entry)*2.2;rr=2.2;}
 return{buy:Math.min(100,buy),sell:Math.min(100,sell),signal,entry,sl,tp1,tp2,rr,reasons,lastRsi,support,resistance,obValidBuy,obValidSell,lastPrice:last.c,atr:atrVal,threshold:thr};
 }
-function calcQty(entry,sl){let risk=parseFloat($('riskUsd').value)||0.20;let dist=Math.abs(entry-sl);if(!dist)return'-';let qty=risk/dist;let sym=$('symbol').value;let min=sym==='XAUUSD'?0.01:0.001;let display=qty.toFixed(5);if(qty<min)display+=' - Below Bybit min '+min+', use min with tighter SL. Risk then $'+(min*dist).toFixed(2);return display+' (Risk $'+risk.toFixed(2)+')';}
+function calcQty(entry,sl){let risk=parseFloat($('riskUsd').value)||0.20;let dist=Math.abs(entry-sl);if(!dist)return'-';let qty=risk/dist;let sym=$('symbol').value;let min=(sym==='XAUUSD'||sym==='XAUUSDT')?0.01:0.001;let display=qty.toFixed(5);if(qty<min)display+=' - Below Bybit min '+min+', use min with tighter SL. Risk then $'+(min*dist).toFixed(2);return display+' (Risk $'+risk.toFixed(2)+')';}
 function renderLiveResult(r,mtf){
 $('buyScore').textContent=r.buy+'/100';$('sellScore').textContent=r.sell+'/100';$('buyBar').style.width=r.buy+'%';$('sellBar').style.width=r.sell+'%';
 let sig=r.signal;if(sig!=='WAIT'&&Math.max(r.buy,r.sell)<r.threshold)sig='WAIT';
