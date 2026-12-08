@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI SCALPER — ELITE V2.2 XAUUSD LIVE</title>
+<title>AI SCALPER — ELITE V2.3 FIXED SAVE + UPLOAD</title>
 <style>
 :root{--gold:#f5c451;--bg:#090e18;--card:#131d2c;--line:#26364a;--muted:#9eacc0;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2fa;font-family:Arial,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
@@ -18,12 +18,13 @@ button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--gold
 .boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}.box{background:#091321;border:1px solid #34445a;border-radius:10px;padding:10px}.box b{display:block;color:var(--gold);font-size:16px;margin-top:4px}.box span{font-size:11px;color:#9eacc0}
 .scorebar{height:10px;background:#091321;border-radius:6px;overflow:hidden;margin:6px 0}.scorefill{height:100%;background:var(--gold)}
 footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#26364a;color:#f5c451}
+.ok{color:#22c55e!important;font-weight:bold}.fail{color:#ef4444!important;font-weight:bold}
 </style>
 </head>
 <body>
-<header><div style="font-size:34px">🥇</div><h1>AI SCALPER — ELITE V2.2</h1><div class="sub">BYBIT LIVE: BTC + ETH + XAUUSD • EXNESS SCREENSHOT</div><span class="tag" id="modeTag">MODE: BYBIT LIVE-FEED</span></header>
+<header><div style="font-size:34px">🥇</div><h1>AI SCALPER — ELITE V2.3</h1><div class="sub">BYBIT LIVE: BTC + ETH + XAUUSD • EXNESS SCREENSHOT</div><span class="tag" id="modeTag">MODE: BYBIT LIVE-FEED</span></header>
 
-<div class="card"><h2>00 — YOUR GEMINI KEY</h2><label>Gemini API Key — saved only in this browser</label><input id="apikey" type="password" placeholder="Paste NEW key here"><button id="savekey" class="secondary" type="button">SAVE MY KEY ON THIS PHONE</button><div class="small" id="keystatus">No key saved yet.</div></div>
+<div class="card"><h2>00 — YOUR GEMINI KEY</h2><label>Gemini API Key — saved only in this browser</label><input id="apikey" type="password" placeholder="Paste NEW key here"><button id="savekey" class="secondary" type="button">SAVE MY KEY ON THIS PHONE</button><div class="small" id="keystatus">No key saved yet.</div><div class="small" style="color:#f3d78e">⚠️ Do NOT open from WhatsApp / Inv browser. Open your GitHub link in CHROME, otherwise key will disappear every time.</div></div>
 
 <div class="card"><h2>01 — BROKER + MARKET + MODE</h2>
 <label>Broker</label><select id="broker"><option value="BYBIT">Bybit — Perpetual (Live Feed)</option><option value="EXNESS">Exness — Screenshot Only</option></select>
@@ -39,7 +40,7 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 
 <div class="card" id="liveCard"><h2>02A — BYBIT LIVE CANDLES</h2><button id="fetchLive" type="button">FETCH LIVE BYBIT CANDLES</button><div class="small" id="liveStatus">Not fetched yet.</div></div>
 
-<div class="card" id="shotCard"><h2>02B — EXNESS SCREENSHOTS</h2><label>Screenshot 1</label><input type="file" id="image1" accept="image/jpeg,image/png,image/webp"><label>Screenshot 2</label><input type="file" id="image2" accept="image/jpeg,image/png,image/webp"><p class="small">Labelled SCREENSHOT ANALYSIS — never live.</p></div>
+<div class="card" id="shotCard"><h2>02B — EXNESS SCREENSHOTS</h2><label>Screenshot 1</label><input type="file" id="image1" accept="image/jpeg,image/png,image/webp"><div class="small" id="file1Status">No file yet for Screenshot 1</div><label>Screenshot 2</label><input type="file" id="image2" accept="image/jpeg,image/png,image/webp"><div class="small" id="file2Status">No file yet for Screenshot 2</div><p class="small">Labelled SCREENSHOT ANALYSIS — never live.</p></div>
 
 <div class="card"><h2>03 — TRADE ANALYSIS</h2><div class="status" id="status">WAITING</div><div class="result wait" id="signal">WAIT</div>
 <div class="boxes"><div class="box"><span>BUY SCORE</span><b id="buyScore">—</b></div><div class="box"><span>SELL SCORE</span><b id="sellScore">—</b></div><div class="box"><span>RR RATIO</span><b id="rr">—</b></div></div>
@@ -60,15 +61,37 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 <p class="small" id="explanation">Fetch live Bybit candles OR upload screenshots.</p><p class="small" id="warn"></p></div>
 <button id="analyze" type="button">ANALYSE MARKET PROPERLY</button><button id="reset" class="secondary" type="button">RESET</button>
 <div class="card"><h2>04 — SAFETY RULES</h2><p class="small">✓ STRICT 60+ / SCALP 55+ or WAIT<br>✓ OB valid ONLY if Displacement + BOS/CHOCH + Fresh + Not Mitigated + Clear Invalidation<br>✓ Entry ONLY at pullback, never chase. RR 1:2 min.<br>✓ SCALP = HALF LOT. XAUUSD on Bybit uses same rules as BTC.<br>✓ No auto-trading. Analyst only.</p></div>
-<div class="note">Never risk money you cannot afford to lose. Start Demo / smallest risk on Real.</div><footer>AI SCALPER ELITE V2.2</footer>
+<div class="note">Never risk money you cannot afford to lose. Start Demo / smallest risk on Real.</div><footer>AI SCALPER ELITE V2.3</footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 let savedKey=''; let files={image1:null,image2:null}; let liveCandles={};
 function getThreshold(){return $('signalMode').value==='SCALP'?55:60;}
 function setStatus(m){$('status').textContent=m;}
-function loadKey(){try{const v=localStorage.getItem('gemini_key'); if(v){savedKey=v;$('apikey').value=v;$('keystatus').textContent='Key found.';}}catch(e){}}
-$('savekey').onclick=()=>{const k=$('apikey').value.trim(); if(k.length<20){alert('Paste complete key');return;} try{localStorage.setItem('gemini_key',k); savedKey=k; $('keystatus').textContent='Key saved.';}catch(e){savedKey=k;}};
+// --- FIXED KEY SAVE ---
+function saveKeyToStorage(k){
+  let ok=false, msg='';
+  try{ localStorage.setItem('gemini_key',k); if(localStorage.getItem('gemini_key')===k) ok=true; }catch(e){ msg='localStorage blocked: '+e.message; }
+  if(!ok){ try{ document.cookie='gemini_key='+encodeURIComponent(k)+'; max-age=31536000; path=/'; ok=true; msg='Saved via cookie fallback'; }catch(e2){ msg='Cookie also blocked'; } }
+  return {ok,msg};
+}
+function loadKey(){
+  let v='';
+  try{ v=localStorage.getItem('gemini_key')||''; }catch(e){}
+  if(!v){ try{ let m=document.cookie.match(/(?:^|; )gemini_key=([^;]*)/); if(m) v=decodeURIComponent(m[1]); }catch(e){} }
+  if(v){ savedKey=v; $('apikey').value=v; $('keystatus').textContent='✅ Key found — '+v.length+' chars. You can analyse.'; $('keystatus').className='small ok'; }
+  else { $('keystatus').textContent='No key saved yet. Paste key + tap SAVE.'; $('keystatus').className='small fail'; }
+}
+$('savekey').onclick=()=>{
+  const k=$('apikey').value.trim();
+  if(k.length<20){ $('keystatus').textContent='❌ Key too short — paste FULL key from Google AI Studio'; $('keystatus').className='small fail'; alert('Paste complete key'); return; }
+  savedKey=k;
+  const r=saveKeyToStorage(k);
+  if(r.ok){ $('keystatus').textContent='✅ SAVED! '+k.length+' chars. Now reload page to test — it should stay.'; $('keystatus').className='small ok'; $('savekey').textContent='SAVED ✅ — TAP AGAIN TO RE-SAVE'; }
+  else { $('keystatus').textContent='❌ SAVE FAILED: '+r.msg+' — Open link in CHROME, not WhatsApp/Inv browser.'; $('keystatus').className='small fail'; alert('Save failed — open in Chrome'); }
+};
+$('apikey').addEventListener('input',()=>{ const k=$('apikey').value.trim(); if(k.length>30){ savedKey=k; } });
+
 $('broker').onchange=()=>{const b=$('broker').value; $('modeTag').textContent=b==='BYBIT'?'MODE: BYBIT LIVE-FEED':'MODE: EXNESS SCREENSHOT'; $('liveCard').style.display=b==='BYBIT'?'block':'none';};
 $('broker').onchange();
 function ema(arr,p){let k=2/(p+1),o=[],prev=null; arr.forEach((v,i)=>{prev=i===0?v:v*k+prev*(1-k); o.push(prev)}); return o;}
@@ -114,7 +137,6 @@ function analyseCandles(candles){
 function calcQty(entry,sl){
   let risk=parseFloat($('riskUsd').value)||0.20; let dist=Math.abs(entry-sl); if(!dist) return '—';
   let qty=risk/dist; let sym=$('symbol').value;
-  // Bybit min approx: BTC/ETH 0.001, XAUUSD 0.01 oz (check Bybit contract specs)
   let min = sym==='XAUUSD'?0.01:0.001;
   let display = qty.toFixed(5);
   if(qty<min) display += ' — Below Bybit min '+min+', use min with tighter SL. Risk then $'+(min*dist).toFixed(2);
@@ -138,8 +160,22 @@ function renderLiveResult(r,mtf){
 async function fetchKline(sym,interval,limit=200){ const url='https://api.bybit.com/v5/market/kline?category=linear&symbol='+sym+'&interval='+interval+'&limit='+limit; const res=await fetch(url); const j=await res.json(); if(j.retCode!==0) throw new Error('Bybit error: '+(j.retMsg||'')); return j.result.list.reverse().map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]})); }
 $('fetchLive').onclick=async()=>{ const sym=$('symbol').value; if(['EURUSD','GBPUSD','USDJPY'].includes(sym)){alert('Forex has no Bybit live feed. Use Screenshot Mode.'); return;} setStatus('FETCHING LIVE BYBIT '+sym+'...'); try{ const [c5,c15,c60,c240]=await Promise.all([fetchKline(sym,'5'),fetchKline(sym,'15'),fetchKline(sym,'60'),fetchKline(sym,'240')]); liveCandles={'5':c5,'15':c15,'60':c60,'240':c240}; $('livePrice').textContent='Live Bybit Price: '+c5[c5.length-1].c.toFixed(2); $('liveStatus').textContent='Fetched H4/H1/M15/M5 for '+sym+'. Tap ANALYSE.'; setStatus('LIVE READY — TAP ANALYSE'); }catch(e){ setStatus('LIVE FETCH FAILED'); $('liveStatus').textContent=e.message+' — Check Bybit symbol name (XAUUSD) or use Screenshot Mode.'; } };
 function fileToDataURL(f){return new Promise((res,rej)=>{let r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(new Error('Read fail')); r.readAsDataURL(f);});}
-async function setupFile(id){ $(id).onchange=async()=>{let f=$(id).files[0]; if(!f) return; let du=await fileToDataURL(f); files[id]={mimeType:f.type,data:du.split(',[STRIPPED] setStatus('Screenshot uploaded'); }; }
-setupFile('image1'); setupFile('image2');
+// --- FIXED UPLOAD WITH VISIBLE FEEDBACK ---
+async function setupFile(id, statusId){
+  $(id).addEventListener('change', async()=>{
+    let f=$(id).files[0];
+    if(!f){ $(statusId).textContent='No file chosen'; return; }
+    $(statusId).textContent='⏳ Reading '+f.name+' ...';
+    try{
+      let du=await fileToDataURL(f);
+      files[id]={mimeType:f.type||'image/jpeg', data:du.split(',')[1]};
+      $(statusId).textContent='✅ UPLOADED: '+f.name+' ('+Math.round(f.size/1024)+' KB) — Ready for ANALYSE';
+      $(statusId).className='small ok';
+      setStatus('Screenshot uploaded — '+f.name);
+    }catch(e){ $(statusId).textContent='❌ FAILED to read file: '+e.message+' — Try smaller JPG'; $(statusId).className='small fail'; }
+  });
+}
+setupFile('image1','file1Status'); setupFile('image2','file2Status');
 $('analyze').onclick=async()=>{
   const broker=$('broker').value; const key=$('apikey').value.trim()||savedKey; const thr=getThreshold();
   if(!key){alert('Paste Gemini key first'); return;}
@@ -152,7 +188,7 @@ $('analyze').onclick=async()=>{
     if(r.signal==='SELL' && h4.buy>=70){r.signal='WAIT'; r.reasons.push('HTF conflict H4 bullish');}
     renderLiveResult(r,mtf); return;
   } else {
-    if(!files.image1||!files.image2){alert('Upload both screenshots'); return;}
+    if(!files.image1||!files.image2){alert('Upload both screenshots — check ✅ UPLOADED under each file'); return;}
     setStatus('AI READING SCREENSHOTS...');
     try{
       const prompt=`Strict analyst. Analyse BOTH screenshots for ${$('symbol').value}. Mode=${$('signalMode').value} Threshold=${thr}. OB valid ONLY if displacement + BOS/CHOCH + fresh + not mitigated + clear invalidation. Use EMA,RSI,MACD,VWAP,ADX,ATR,BOS,CHOCH,FVG,sweep,support/resistance,premium/discount. Score BUY/SELL 0-100. Require ${thr}+. RR >=1:2 else WAIT. Return ONLY JSON: {"signal":"BUY or SELL or WAIT","buy_score":0,"sell_score":0,"confidence":0,"order_type":"Buy Limit or Sell Limit or Wait","entry":"price or Not clear","stop_loss":"price or Not clear","tp1":"price or Not clear","tp2":"price or Not clear","trend":"text","rr":"1:2","duration":"text","ob":"Valid or Rejected","pattern":"text","explanation":"2-3 sentences"}`;
@@ -170,8 +206,8 @@ $('analyze').onclick=async()=>{
     }catch(e){ setStatus('ANALYSIS ERROR'); $('explanation').textContent=e.message; }
   }
 };
-$('reset').onclick=()=>{liveCandles={}; $('signal').textContent='WAIT'; $('signal').className='result wait';};
+$('reset').onclick=()=>{liveCandles={}; files={image1:null,image2:null}; $('file1Status').textContent='No file yet'; $('file2Status').textContent='No file yet'; $('signal').textContent='WAIT'; $('signal').className='result wait';};
 loadKey();
 </script>
 </body>
-  </html>
+</html>
