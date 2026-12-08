@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI SCALPER ELITE V2.9</title>
+<title>AI SCALPER ELITE V4.1</title>
 <style>
 :root{--gold:#f5c451;--bg:#090e18;--card:#131d2c;--line:#26364a;--muted:#9eacc0;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2fa;font-family:Arial,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
@@ -26,19 +26,22 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 .liveMeta{font-size:11px;color:#9eacc0;margin-top:6px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:0.3}}
+.mtfGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mtfBox{background:#091321;border:1px solid #34445a;border-radius:8px;padding:8px;text-align:center;font-size:12px}.mtfBox b{display:block;font-size:14px;margin-top:2px}
+.badgeLive{background:#123a22;color:#22c55e;border:1px solid #22c55e;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.badgeShot{background:#3a2a12;color:#f5c451;border:1px solid #f5c451;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
 </style>
 </head>
 <body>
-<header><div style="font-size:34px">🥇</div><h1>AI SCALPER ELITE V2.9</h1><div class="sub">BYBIT LIVE: BTC + ETH + XAUUSD | LIVE PRICE TICKER | CLOSED CANDLES</div><span class="tag" id="modeTag">MODE: BYBIT LIVE-FEED</span></header>
+<header><div style="font-size:34px">🥇</div><h1>AI SCALPER ELITE V4.1</h1><div class="sub">WEAK / MEDIUM / STRONG + EXIT FAST LABEL | FULL ENGINE</div><span class="tag" id="modeTag">MODE: BYBIT LIVE-FEED</span> <span id="sourceBadge" class="badgeLive">● LIVE-FEED</span></header>
 
-<div class="card"><h2>00 - YOUR GEMINI KEY</h2><label>Gemini API Key</label><input id="apikey" type="password" placeholder="Paste NEW key here"><button id="savekey" class="secondary" type="button">SAVE MY KEY ON THIS PHONE</button><div class="small" id="keystatus">No key saved yet.</div><div class="small">Open this link in CHROME only. WhatsApp browser will not save the key.</div></div>
+<div class="card"><h2>00 - YOUR GEMINI KEY</h2><label>Gemini API Key</label><input id="apikey" type="password" placeholder="Paste NEW key here"><button id="savekey" class="secondary" type="button">SAVE MY KEY ON THIS PHONE</button><div class="small" id="keystatus">No key saved yet.</div><div class="small">Open this link in CHROME only.</div></div>
 
 <div class="card"><h2>01 - BROKER + MARKET + MODE</h2>
 <label>Broker</label><select id="broker"><option value="BYBIT">Bybit - Perpetual (Live Feed)</option><option value="EXNESS">Exness - Screenshot Only</option></select>
 <label>Account Type</label><select id="account"><option value="DEMO">Demo</option><option value="REAL">Real - Smallest risk</option></select>
-<label>Signal Mode</label><select id="signalMode"><option value="STRICT">STRICT - 60%+ only, safer</option><option value="SCALP" selected>SCALP - 55%+, more signals, half lot</option></select>
+<label>Signal Mode</label><select id="signalMode"><option value="MORE">MORE SIGNALS - 45+ + GAP 20</option><option value="SCALP">SCALP - 55+ + GAP 20</option><option value="STRICT" selected>STRICT - 60+ + GAP 20 (Full Engine)</option></select>
 <label>Instrument</label><select id="symbol"><option value="BTCUSDT">BTCUSDT Perp - Bitcoin (Live)</option><option value="ETHUSDT">ETHUSDT Perp - Ethereum (Live)</option><option value="XAUUSDT" selected>XAUUSD Perp - Gold (Live on Bybit)</option><option value="EURUSD">EURUSD (Screenshot only)</option><option value="GBPUSD">GBPUSD (Screenshot only)</option><option value="USDJPY">USDJPY (Screenshot only)</option></select>
-<label>Timeframe</label><select id="timeframe"><option value="5">M5</option><option value="15" selected>M15</option><option value="60">H1</option><option value="240">H4</option></select>
+<label>Timeframe (Main)</label><select id="timeframe"><option value="5">M5</option><option value="15" selected>M15</option><option value="60">H1</option><option value="240">H4</option></select>
 <label>Balance</label><input id="balance" type="number" placeholder="e.g. 1.22">
 <label>Risk per trade in $</label><input id="riskUsd" type="number" value="0.20" step="0.01">
 </div>
@@ -56,78 +59,77 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 <button id="startLive" type="button">START LIVE PRICE</button>
 <button id="stopLive" class="secondary" type="button">STOP LIVE PRICE</button>
 <div class="small" id="livePrice">Live Bybit Price: -</div>
-<div class="small">Compare this price with your Bybit / Exness app. If it matches, bot is reading real market.</div>
 </div>
 
-<div class="card" id="liveCard"><h2>02A - BYBIT LIVE CANDLES</h2><button id="fetchLive" type="button">FETCH LIVE BYBIT CANDLES</button><div class="small" id="liveStatus">Not fetched yet. Tap ONCE and wait. Do NOT spam FETCH - Bybit will block you for 1 min.</div></div>
+<div class="card" id="liveCard"><h2>02A - BYBIT LIVE CANDLES (MTF H4+H1+M15+M5)</h2><button id="fetchLive" type="button">FETCH LIVE BYBIT CANDLES (ALL TF)</button><div class="small" id="liveStatus">Not fetched yet. Tap ONCE and wait.</div><div class="mtfGrid" style="margin-top:10px"><div class="mtfBox">H4<span>BUY <b id="mtfH4Buy">-</b> SELL <b id="mtfH4Sell">-</b></span></div><div class="mtfBox">H1<span>BUY <b id="mtfH1Buy">-</b> SELL <b id="mtfH1Sell">-</b></span></div><div class="mtfBox">M15<span>BUY <b id="mtfM15Buy">-</b> SELL <b id="mtfM15Sell">-</b></span></div><div class="mtfBox">M5<span>BUY <b id="mtfM5Buy">-</b> SELL <b id="mtfM5Sell">-</b></span></div></div></div>
 
-<div class="card" id="shotCard"><h2>02B - EXNESS SCREENSHOTS</h2><label>Screenshot 1</label><input type="file" id="image1" accept="image/jpeg,image/png,image/webp"><div class="small" id="file1Status">No file yet for Screenshot 1</div><label>Screenshot 2</label><input type="file" id="image2" accept="image/jpeg,image/png,image/webp"><div class="small" id="file2Status">No file yet for Screenshot 2</div></div>
+<div class="card" id="shotCard"><h2>02B - EXNESS SCREENSHOTS <span class="badgeShot">SCREENSHOT ONLY - NOT LIVE</span></h2><label>Screenshot 1</label><input type="file" id="image1" accept="image/jpeg,image/png,image/webp"><div class="small" id="file1Status">No file yet for Screenshot 1</div><label>Screenshot 2</label><input type="file" id="image2" accept="image/jpeg,image/png,image/webp"><div class="small" id="file2Status">No file yet for Screenshot 2</div><div class="small" style="color:#f5c451">⚠️ Screenshot analysis is NOT live market. It analyses the old picture you uploaded.</div></div>
 
 <div class="card"><h2>03 - TRADE ANALYSIS</h2><div class="status" id="status">WAITING</div><div class="result wait" id="signal">WAIT</div>
-<div class="boxes"><div class="box"><span>BUY SCORE</span><b id="buyScore">-</b></div><div class="box"><span>SELL SCORE</span><b id="sellScore">-</b></div><div class="box"><span>RR RATIO</span><b id="rr">-</b></div></div>
+<div class="boxes"><div class="box"><span>BUY SCORE</span><b id="buyScore">-</b></div><div class="box"><span>SELL SCORE</span><b id="sellScore">-</b></div><div class="box"><span>GAP</span><b id="gapScore">-</b></div></div>
 <div class="scorebar"><div class="scorefill" id="buyBar" style="width:0%"></div></div><div class="scorebar"><div class="scorefill" id="sellBar" style="width:0%;background:#ef4444"></div></div>
-<div class="row"><span>Analysis Type</span><span id="analysisType">-</span></div>
-<div class="row"><span>Signal Mode / Threshold</span><span id="modeRow">-</span></div>
-<div class="row"><span>Trend H4</span><span id="trend">-</span></div>
+<div class="row"><span>Source Label</span><span id="analysisType">-</span></div>
+<div class="row"><span>Signal Mode / Threshold / Gap</span><span id="modeRow">-</span></div>
+<div class="row"><span>Strength + Exit Plan</span><span id="strengthRow">-</span></div>
+<div class="row"><span>Trend MTF</span><span id="trend">-</span></div>
+<div class="row"><span>ADX (Trend Strength)</span><span id="adxRow">-</span></div>
+<div class="row"><span>RSI / MACD / VWAP</span><span id="indRow">-</span></div>
 <div class="row"><span>Best Strategy</span><span id="strategyName">-</span></div>
 <div class="row"><span>Order type</span><span id="ordertype">-</span></div>
 <div class="row"><span>Confidence</span><span id="confidence">-</span></div>
 <div class="row"><span>Entry</span><span id="entry">-</span></div>
 <div class="row"><span>Stop Loss</span><span id="sl">-</span></div>
-<div class="row"><span>Take Profit 1</span><span id="tp1">-</span></div>
-<div class="row"><span>Final Take Profit</span><span id="tp2">-</span></div>
+<div class="row"><span>Take Profit 1 (Exit Fast Here If WEAK)</span><span id="tp1">-</span></div>
+<div class="row"><span>Final Take Profit (Only If STRONG)</span><span id="tp2">-</span></div>
+<div class="row"><span>RR Ratio</span><span id="rr">-</span></div>
 <div class="row"><span>Quantity for your Risk</span><span id="qty">-</span></div>
 <div class="row"><span>Expected duration</span><span id="duration">-</span></div>
-<div class="row"><span>Order Block</span><span id="obInfo">-</span></div>
-<div class="row"><span>Pattern</span><span id="pattern">-</span></div>
+<div class="row"><span>Order Block (Strict)</span><span id="obInfo">-</span></div>
+<div class="row"><span>Pattern / Candles</span><span id="pattern">-</span></div>
 <p class="small" id="explanation">Fetch live Bybit candles OR upload screenshots.</p><p class="small" id="warn"></p></div>
 <button id="analyze" type="button">ANALYSE MARKET PROPERLY</button><button id="reset" class="secondary" type="button">RESET</button>
-<div class="card"><h2>04 - BEST STRATEGIES (V2.9)</h2><p class="small">1. TREND + PULLBACK TO EMA50 + Hammer / Engulfing<br>2. SWEEP + RECLAIM + Bullish Engulfing<br>3. OB + FVG CONFLUENCE - Only if Displacement + BOS/CHOCH + Fresh + Not Mitigated<br>4. BREAKOUT RETEST - BOS + Pullback to broken level + Pin Bar<br>Need 55+ (SCALP) or 60+ (STRICT) or WAIT. RR 1:2 min. CLOSED candles only. Live ticker proves price is real.</p></div>
-<div class="note">Never risk money you cannot afford to lose. Start Demo / smallest risk on Real.</div><footer>AI SCALPER ELITE V2.9</footer>
+<div class="card"><h2>04 - WEAK / STRONG RULE (V4.1 ONLY CHANGE)</h2><p class="small">BUY 23 / SELL 5 = WAIT - Too weak, only 23 points, no evidence<br>BUY 42 / SELL 21 = WEAK BUY - EXIT FAST AT TP1 ONLY, do NOT wait for TP2<br>BUY 55 / SELL 30 = MEDIUM BUY - Take TP1, move SL to Entry, half to TP2<br>BUY 60+ / Gap 20+ = STRONG BUY - Hold to TP2<br>Same for SELL. Nothing else changed from V4.0.</p></div>
+<div class="note">Never risk money you cannot afford to lose. Start Demo / smallest risk on Real.</div><footer>AI SCALPER ELITE V4.1</footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 let savedKey=''; let files={image1:null,image2:null}; let liveCandles={}; let lastFetchTime=0; let liveTimer=null; let lastLivePrice=0; let lastClosedPrice=0;
-function getThreshold(){return $('signalMode').value==='SCALP'?55:60;}
+function getThreshold(){let m=$('signalMode').value;if(m==='MORE')return 45;if(m==='SCALP')return 55;return 60;}
 function setStatus(m){$('status').textContent=m;}
 function saveKeyToStorage(k){let ok=false,msg='';try{localStorage.setItem('gemini_key',k);if(localStorage.getItem('gemini_key')===k)ok=true;}catch(e){msg='localStorage blocked';}if(!ok){try{document.cookie='gemini_key='+encodeURIComponent(k)+'; max-age=31536000; path=/';ok=true;}catch(e2){msg='Cookie also blocked';}}return{ok,msg};}
-function loadKey(){let v='';try{v=localStorage.getItem('gemini_key')||'';}catch(e){}if(!v){try{let m=document.cookie.match(/(?:^|; )gemini_key=([^;]*)/);if(m)v=decodeURIComponent(m[1]);}catch(e){}}if(v){savedKey=v;$('apikey').value=v;$('keystatus').textContent='Key found - '+v.length+' chars. You can analyse.';$('keystatus').className='small ok';}else{$('keystatus').textContent='No key saved yet. Paste key + tap SAVE.';$('keystatus').className='small fail';}}
-$('savekey').onclick=()=>{const k=$('apikey').value.trim();if(k.length<20){$('keystatus').textContent='Key too short - paste FULL key';$('keystatus').className='small fail';alert('Paste complete key');return;}savedKey=k;const r=saveKeyToStorage(k);if(r.ok){$('keystatus').textContent='SAVED! '+k.length+' chars. Reload page to test - it should stay.';$('keystatus').className='small ok';$('savekey').textContent='SAVED - TAP AGAIN TO RE-SAVE';}else{$('keystatus').textContent='SAVE FAILED: '+r.msg+' - Open link in CHROME, not WhatsApp.';$('keystatus').className='small fail';}};
+function loadKey(){let v='';try{v=localStorage.getItem('gemini_key')||'';}catch(e){}if(!v){try{let m=document.cookie.match(/(?:^|; )gemini_key=([^;]*)/);if(m)v=decodeURIComponent(m[1]);}catch(e){}}if(v){savedKey=v;$('apikey').value=v;$('keystatus').textContent='Key found - '+v.length+' chars.';$('keystatus').className='small ok';}else{$('keystatus').textContent='No key saved yet. Paste key + tap SAVE.';$('keystatus').className='small fail';}}
+$('savekey').onclick=()=>{const k=$('apikey').value.trim();if(k.length<20){$('keystatus').textContent='Key too short';$('keystatus').className='small fail';alert('Paste complete key');return;}savedKey=k;const r=saveKeyToStorage(k);if(r.ok){$('keystatus').textContent='SAVED! '+k.length+' chars.';$('keystatus').className='small ok';}else{$('keystatus').textContent='SAVE FAILED: '+r.msg;$('keystatus').className='small fail';}};
 $('apikey').addEventListener('input',()=>{const k=$('apikey').value.trim();if(k.length>30){savedKey=k;}});
-$('broker').onchange=()=>{const b=$('broker').value;$('modeTag').textContent=b==='BYBIT'?'MODE: BYBIT LIVE-FEED':'MODE: EXNESS SCREENSHOT';$('liveCard').style.display=b==='BYBIT'?'block':'none';};
+$('broker').onchange=()=>{const b=$('broker').value;$('modeTag').textContent=b==='BYBIT'?'MODE: BYBIT LIVE-FEED':'MODE: EXNESS SCREENSHOT';$('liveCard').style.display=b==='BYBIT'?'block':'none';$('sourceBadge').textContent=b==='BYBIT'?'● LIVE-FEED':'○ SCREENSHOT - NOT LIVE';$('sourceBadge').className=b==='BYBIT'?'badgeLive':'badgeShot';};
 $('broker').onchange();
 $('symbol').addEventListener('change',()=>{$('liveSymbol').textContent=$('symbol').value;});
-// LIVE TICKER - Trust check
 async function fetchLivePriceOnce(){
-let sym=$('symbol').value;if(['EURUSD','GBPUSD','USDJPY'].includes(sym)){$('liveMeta').textContent='Forex has no Bybit live price. Use Screenshot mode.';return;}
-try{
-let res=await fetch('https://api.bybit.com/v5/market/tickers?category=linear&symbol='+sym);
-let j=await res.json();let t=j.result&&j.result.list&&j.result.list[0];
-if(!t)throw new Error('No ticker');
-let price=parseFloat(t.lastPrice);let chg=parseFloat(t.price24hPcnt)*100;
-lastLivePrice=price;
-$('livePriceBig').textContent=price.toFixed(2);
-$('liveChange').textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% (24h)  |  High '+parseFloat(t.highPrice24h).toFixed(2)+'  Low '+parseFloat(t.lowPrice24h).toFixed(2);
-$('liveChange').style.color=chg>=0?'#22c55e':'#ef4444';
-$('livePriceRow').textContent=price.toFixed(2);
-$('livePrice').textContent='Live Bybit Price: '+price.toFixed(2);
-let now=new Date();$('liveMeta').textContent='Updated: '+now.toLocaleTimeString()+' - From Bybit Official API. Compare with your Bybit app.';
-if(lastClosedPrice>0){let diff=price-lastClosedPrice;$('closedPrice').textContent=lastClosedPrice.toFixed(2);$('priceDiff').textContent=(diff>=0?'+':'')+diff.toFixed(2)+' ('+(diff/lastClosedPrice*100).toFixed(3)+'%)';}
-}catch(e){$('liveMeta').textContent='Live price error: '+e.message+' - Will retry in 10s.';}
+let sym=$('symbol').value;if(['EURUSD','GBPUSD','USDJPY'].includes(sym)){$('liveMeta').textContent='Forex has no Bybit live price.';return;}
+try{let res=await fetch('https://api.bybit.com/v5/market/tickers?category=linear&symbol='+sym);let j=await res.json();let t=j.result&&j.result.list&&j.result.list[0];if(!t)throw new Error('No ticker');let price=parseFloat(t.lastPrice);let chg=parseFloat(t.price24hPcnt)*100;lastLivePrice=price;$('livePriceBig').textContent=price.toFixed(2);$('liveChange').textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% (24h)  |  High '+parseFloat(t.highPrice24h).toFixed(2)+'  Low '+parseFloat(t.lowPrice24h).toFixed(2);$('liveChange').style.color=chg>=0?'#22c55e':'#ef4444';$('livePriceRow').textContent=price.toFixed(2);$('livePrice').textContent='Live Bybit Price: '+price.toFixed(2);let now=new Date();$('liveMeta').textContent='Updated: '+now.toLocaleTimeString()+' - From Bybit Official API.';if(lastClosedPrice>0){let diff=price-lastClosedPrice;$('closedPrice').textContent=lastClosedPrice.toFixed(2);$('priceDiff').textContent=(diff>=0?'+':'')+diff.toFixed(2)+' ('+(diff/lastClosedPrice*100).toFixed(3)+'%)';}}catch(e){$('liveMeta').textContent='Live price error: '+e.message;}
 }
 $('startLive').onclick=()=>{if(liveTimer)return;fetchLivePriceOnce();liveTimer=setInterval(fetchLivePriceOnce,10000);$('liveDotText').textContent='LIVE - Updating every 10s';$('startLive').textContent='LIVE RUNNING...';};
 $('stopLive').onclick=()=>{if(liveTimer){clearInterval(liveTimer);liveTimer=null;$('liveDotText').textContent='PAUSED';$('startLive').textContent='START LIVE PRICE';}};
 function ema(arr,p){let k=2/(p+1),o=[],prev=null;arr.forEach((v,i)=>{prev=i===0?v:v*k+prev*(1-k);o.push(prev)});return o;}
 function rsi(closes,p=14){let g=0,l=0,o=[];for(let i=1;i<closes.length;i++){let d=closes[i]-closes[i-1];if(i<=p){if(d>0)g+=d;else l-=d;if(i===p){let rs=g/p/(l/p||1);o.push(100-100/(1+rs));}}else{let gg=d>0?d:0,ll=d<0?-d:0;g=(g*(p-1)+gg)/p;l=(l*(p-1)+ll)/p;let rs=g/(l||1);o.push(100-100/(1+rs));}}return o;}
-function atr(candles,p=14){let trs=[];for(let i=1;i<candles.length;i++){trs.push(Math.max(candles[i].h-candles[i].l,Math.abs(candles[i].h-candles[i-1].c),Math.abs(candles[i].l-candles[i-1].c)));}let o=[];trs.forEach((v,i)=>{if(i<p)o.push(v);else o.push((o[o.length-1]*(p-1)+v)/p)});return o;}
+function atrCalc(candles,p=14){let trs=[];for(let i=1;i<candles.length;i++){trs.push(Math.max(candles[i].h-candles[i].l,Math.abs(candles[i].h-candles[i-1].c),Math.abs(candles[i].l-candles[i-1].c)));}let o=[];trs.forEach((v,i)=>{if(i<p)o.push(v);else o.push((o[o.length-1]*(p-1)+v)/p)});return o;}
+function adxCalc(candles,p=14){let tr=[],plusDM=[],minusDM=[];for(let i=1;i<candles.length;i++){let up=candles[i].h-candles[i-1].h,down=candles[i-1].l-candles[i].l;let trv=Math.max(candles[i].h-candles[i].l,Math.abs(candles[i].h-candles[i-1].c),Math.abs(candles[i].l-candles[i-1].c));tr.push(trv);plusDM.push(up>down&&up>0?up:0);minusDM.push(down>up&&down>0?down:0);}function smooth(arr){let o=[];arr.forEach((v,i)=>{if(i<p)o.push(v);else o.push((o[o.length-1]*(p-1)+v)/p)});return o;}let str=smooth(tr),sp=smooth(plusDM),sm=smooth(minusDM);let dx=[];for(let i=0;i<str.length;i++){let diP=str[i]?sp[i]/str[i]*100:0,diM=str[i]?sm[i]/str[i]*100:0;let sum=diP+diM;dx.push(sum?Math.abs(diP-diM)/sum*100:0);}let adx=[];dx.forEach((v,i)=>{if(i<p)adx.push(v);else adx.push((adx[adx.length-1]*(p-1)+v)/p)});return{adx,plus:sp,minus:sm};}
 function macd(closes){let e12=ema(closes,12),e26=ema(closes,26);let line=closes.map((_,i)=>e12[i]-e26[i]);return{line,sig:ema(line,9)};}
 function vwap(candles){let pv=0,v=0;return candles.map(c=>{let tp=(c.h+c.l+c.c)/3;pv+=tp*c.v;v+=c.v;return pv/(v||1);});}
 function patOf(c){let body=Math.abs(c.c-c.o);let range=c.h-c.l||0.0001;let upper=c.h-Math.max(c.o,c.c);let lower=Math.min(c.o,c.c)-c.l;return{body,range,upper,lower,hammer:lower>body*2&&upper<body*0.5&&body<range*0.4,shoot:upper>body*2&&lower<body*0.5&&body<range*0.4,pinbar:(lower>body*2||upper>body*2)&&body<range*0.35,doji:body<range*0.1,bullish:c.c>c.o,bearish:c.c<c.o};}
+// V4.1 ONLY CHANGE: Strength + Weak logic
+function getStrength(score,gap,signal){
+if(signal==='WAIT')return{label:'NO TRADE',exit:'Wait for next candle'};
+if(score>=60&&gap>=20)return{label:'STRONG '+signal,exit:'Hold to TP2'};
+if(score>=55)return{label:'MEDIUM '+signal,exit:'Take TP1, move SL to Entry, half to TP2'};
+if(score>=40&&gap>=20)return{label:'WEAK '+signal+' - EXIT FAST',exit:'EXIT FAST AT TP1 ONLY - Do NOT wait for TP2'};
+return{label:signal,exit:'Take TP1'};
+}
 function analyseCandles(allCandles){
 let candles=allCandles.slice(0,-1);
 const closes=candles.map(c=>c.c);const e50=ema(closes,50),e200=ema(closes,200);
 const r=rsi(closes);const lastRsi=r[r.length-1]||50;const m=macd(closes);const lastMacd=m.line[m.line.length-1]-(m.sig[m.sig.length-1]||0);
-const a=atr(candles);const lastAtr=a[a.length-1]||0;const vw=vwap(candles);const lastVwap=vw[vw.length-1];
+const a=atrCalc(candles);const lastAtr=a[a.length-1]||0;const vw=vwap(candles);const lastVwap=vw[vw.length-1];
+const adxRes=adxCalc(candles);const lastAdx=adxRes.adx[adxRes.adx.length-1]||20;const lastPlus=adxRes.plus[adxRes.plus.length-1]||0;const lastMinus=adxRes.minus[adxRes.minus.length-1]||0;
 const last=candles[candles.length-1],prev=candles[candles.length-2],prev2=candles[candles.length-3];
 let recentHigh=Math.max(...candles.slice(-30,-1).map(c=>c.h));let recentLow=Math.min(...candles.slice(-30,-1).map(c=>c.l));
 let bosUp=last.c>recentHigh,bosDown=last.c<recentLow;
@@ -136,7 +138,7 @@ let fvgUp=prev2&&prev.l>prev2.h,fvgDown=prev2&&prev.h<prev2.l;
 let sweepLow=prev.l<recentLow&&last.c>recentLow&&last.c>prev.c;
 let sweepHigh=prev.h>recentHigh&&last.c<recentHigh&&last.c<prev.c;
 let rangeHigh=Math.max(...candles.slice(-100).map(c=>c.h)),rangeLow=Math.min(...candles.slice(-100).map(c=>c.l));
-let pos=(last.c-rangeLow)/((rangeHigh-rangeLow)||1);let premium=pos>0.6,discount=pos<0.4;
+let pos=(last.c-rangeLow)/((rangeHigh-rangeLow)||1);let premium=pos>0.6,discount=pos<0.4;let premLabel=premium?'Premium (Sell Zone)':discount?'Discount (Buy Zone)':'Equilibrium (Middle - No edge)';
 let pLast=patOf(last);
 let bullEngulf=prev.c<prev.o&&last.c>last.o&&last.o<=prev.c&&last.c>=prev.o;
 let bearEngulf=prev.c>prev.o&&last.c<last.o&&last.o>=prev.c&&last.c<=prev.o;
@@ -147,24 +149,29 @@ let threeBear=prev2.c>prev2.o&&prev.c<prev.o&&last.c<last.o&&last.c<prev.c&&prev
 let insideBar=last.h<prev.h&&last.l>prev.l;
 let pullbackBuy=Math.abs(last.c-e50[e50.length-1])<lastAtr*0.5&&last.c>e50[e50.length-1];
 let pullbackSell=Math.abs(last.c-e50[e50.length-1])<lastAtr*0.5&&last.c<e50[e50.length-1];
-let obBuy={valid:false,reason:'No OB'},obSell={valid:false,reason:'No OB'};
-for(let i=candles.length-6;i>=candles.length-12&&i>2;i--){let dc=candles[i];let dcBody=Math.abs(dc.c-dc.o);let isDispBuy=dc.c>dc.o&&dcBody>lastAtr*1.0;let isDispSell=dc.c<dc.o&&dcBody>lastAtr*1.0;
-if(isDispBuy){let obBot=Math.min(dc.o,dc.c);let mitigated=false,fresh=true;for(let j=i+1;j<candles.length-1;j++){if(candles[j].l<obBot){fresh=false;}if(candles[j].c<obBot){mitigated=true;}}if(!mitigated&&fresh&&discount){obBuy={valid:true,reason:'Strict Bull OB: Disp > ATR, Fresh, Not Mitigated, Discount'};break;}}
-if(isDispSell){let obTop=Math.max(dc.o,dc.c);let mitigated=false,fresh=true;for(let j=i+1;j<candles.length-1;j++){if(candles[j].h>obTop){fresh=false;}if(candles[j].c>obTop){mitigated=true;}}if(!mitigated&&fresh&&premium){obSell={valid:true,reason:'Strict Bear OB: Disp > ATR, Fresh, Not Mitigated, Premium'};break;}}}
-let obValidBuy=obBuy.valid&&(bosUp||chochUp)&&fvgUp;
-let obValidSell=obSell.valid&&(bosDown||chochDown)&&fvgDown;
+let isMore=$('signalMode').value==='MORE';
+let obBuy={valid:false,reason:'No OB',invalidation:0},obSell={valid:false,reason:'No OB',invalidation:0};
+for(let i=candles.length-6;i>=candles.length-12&&i>2;i--){let dc=candles[i];let dcBody=Math.abs(dc.c-dc.o);let need=isMore?lastAtr*0.8:lastAtr*1.0;let isDispBuy=dc.c>dc.o&&dcBody>need;let isDispSell=dc.c<dc.o&&dcBody>need;
+if(isDispBuy){let obBot=Math.min(dc.o,dc.c);let mitigated=false,fresh=true;for(let j=i+1;j<candles.length-1;j++){if(candles[j].l<obBot){fresh=false;}if(candles[j].c<obBot){mitigated=true;}}if(!mitigated&&fresh&&discount){obBuy={valid:true,reason:'Strict Bull OB: Disp '+dcBody.toFixed(2)+' > ATR, Fresh, Not Mitigated, Discount',invalidation:obBot};break;}}
+if(isDispSell){let obTop=Math.max(dc.o,dc.c);let mitigated=false,fresh=true;for(let j=i+1;j<candles.length-1;j++){if(candles[j].h>obTop){fresh=false;}if(candles[j].c>obTop){mitigated=true;}}if(!mitigated&&fresh&&premium){obSell={valid:true,reason:'Strict Bear OB: Disp '+dcBody.toFixed(2)+' > ATR, Fresh, Not Mitigated, Premium',invalidation:obTop};break;}}}
+let obValidBuy=isMore?(obBuy.valid&&(bosUp||chochUp||fvgUp)):(obBuy.valid&&(bosUp||chochUp)&&fvgUp);
+let obValidSell=isMore?(obSell.valid&&(bosDown||chochDown||fvgDown)):(obSell.valid&&(bosDown||chochDown)&&fvgDown);
 let buy=0,sell=0,reasons=[],strategy='No Setup';
-if(last.c>e50[e50.length-1]&&e50[e50.length-1]>e200[e200.length-1]){buy+=12;reasons.push('Uptrend EMA50>EMA200');}
-if(last.c<e50[e50.length-1]&&e50[e50.length-1]<e200[e200.length-1]){sell+=12;reasons.push('Downtrend EMA50<EMA200');}
+if(last.c>e50[e50.length-1]&&e50[e50.length-1]>e200[e200.length-1]){buy+=12;reasons.push('EMA: Price > EMA50 > EMA200');}
+if(last.c<e50[e50.length-1]&&e50[e50.length-1]<e200[e200.length-1]){sell+=12;reasons.push('EMA: Price < EMA50 < EMA200');}
 if(pullbackBuy){buy+=6;reasons.push('Pullback to EMA50');}
 if(pullbackSell){sell+=6;reasons.push('Pullback to EMA50');}
-if(last.c>lastVwap)buy+=5;else sell+=5;
-if(lastRsi>50&&lastRsi<68)buy+=6;if(lastRsi<50&&lastRsi>32)sell+=6;
-if(lastMacd>0)buy+=5;else sell+=5;
+if(last.c>lastVwap){buy+=5;reasons.push('VWAP: Price > VWAP');}else{sell+=5;reasons.push('VWAP: Price < VWAP');}
+if(lastRsi>50&&lastRsi<68){buy+=6;reasons.push('RSI '+lastRsi.toFixed(1)+' Bullish');}if(lastRsi<50&&lastRsi>32){sell+=6;reasons.push('RSI '+lastRsi.toFixed(1)+' Bearish');}
+if(lastMacd>0){buy+=5;reasons.push('MACD > Signal');}else{sell+=5;reasons.push('MACD < Signal');}
+if(lastAdx>=25&&lastPlus>lastMinus){buy+=7;reasons.push('ADX '+lastAdx.toFixed(1)+' Strong Uptrend');}
+else if(lastAdx>=25&&lastMinus>lastPlus){sell+=7;reasons.push('ADX '+lastAdx.toFixed(1)+' Strong Downtrend');}
+else{reasons.push('ADX '+lastAdx.toFixed(1)+' Weak / Ranging');}
 if(bosUp){buy+=10;reasons.push('BOS Up');}if(bosDown){sell+=10;reasons.push('BOS Down');}
 if(chochUp){buy+=8;reasons.push('CHOCH Up');}if(chochDown){sell+=8;reasons.push('CHOCH Down');}
 if(fvgUp){buy+=6;reasons.push('Bullish FVG');}if(fvgDown){sell+=6;reasons.push('Bearish FVG');}
 if(sweepLow){buy+=10;reasons.push('Sweep Low + Reclaim');}if(sweepHigh){sell+=10;reasons.push('Sweep High + Reject');}
+reasons.push('Support '+rangeLow.toFixed(2)+' Resistance '+rangeHigh.toFixed(2)+' | '+premLabel);
 if(pLast.hammer&&discount){buy+=9;reasons.push('Hammer at Discount');}
 if(pLast.shoot&&premium){sell+=9;reasons.push('Shooting Star at Premium');}
 if(pLast.pinbar&&discount&&last.c>last.o){buy+=7;reasons.push('Pin Bar Bullish');}
@@ -175,62 +182,80 @@ if(morningStar){buy+=10;reasons.push('Morning Star');}
 if(eveningStar){sell+=10;reasons.push('Evening Star');}
 if(threeBull){buy+=8;reasons.push('3 White Soldiers');}
 if(threeBear){sell+=8;reasons.push('3 Black Crows');}
-if(pLast.doji){reasons.push('Doji - Indecision, no points');}
-if(insideBar){reasons.push('Inside Bar - Wait for break');}
-if(obValidBuy){buy+=14;reasons.push(obBuy.reason+' + BOS/CHOCH + FVG = VALID');strategy='OB + FVG Confluence BUY';}
+if(pLast.doji){reasons.push('Doji - Indecision');}
+if(insideBar){reasons.push('Inside Bar - Wait');}
+if(obValidBuy){buy+=14;reasons.push(obBuy.reason+' + BOS/CHOCH + FVG = VALID | Invalidation below '+obBuy.invalidation.toFixed(2));strategy='OB + FVG Confluence BUY';}
 else if(obBuy.valid){reasons.push('OB rejected: needs BOS/CHOCH + FVG');}
-if(obValidSell){sell+=14;reasons.push(obSell.reason+' + BOS/CHOCH + FVG = VALID');strategy='OB + FVG Confluence SELL';}
+if(obValidSell){sell+=14;reasons.push(obSell.reason+' + BOS/CHOCH + FVG = VALID | Invalidation above '+obSell.invalidation.toFixed(2));strategy='OB + FVG Confluence SELL';}
 else if(obSell.valid){reasons.push('OB rejected: needs BOS/CHOCH + FVG');}
-if(!obValidBuy&&!obValidSell)reasons.push('No valid OB - Rejected');
+if(!obValidBuy&&!obValidSell)reasons.push('No valid OB');
 let buyConf=[bosUp,chochUp,fvgUp,sweepLow,bullEngulf,morningStar,pLast.hammer,obValidBuy].filter(Boolean).length;
 let sellConf=[bosDown,chochDown,fvgDown,sweepHigh,bearEngulf,eveningStar,pLast.shoot,obValidSell].filter(Boolean).length;
-if(buyConf>=3){buy+=6;reasons.push('Confluence x'+buyConf+' - Strong');strategy=strategy==='No Setup'?'Trend + Pullback + Confluence BUY':strategy;}
-if(sellConf>=3){sell+=6;reasons.push('Confluence x'+sellConf+' - Strong');strategy=strategy==='No Setup'?'Trend + Pullback + Confluence SELL':strategy;}
+if(buyConf>=3){buy+=6;reasons.push('Confluence x'+buyConf);strategy=strategy==='No Setup'?'Trend + Pullback + Confluence BUY':strategy;}
+if(sellConf>=3){sell+=6;reasons.push('Confluence x'+sellConf);strategy=strategy==='No Setup'?'Trend + Pullback + Confluence SELL':strategy;}
 if(sweepLow&&(bullEngulf||pLast.hammer)){strategy='Sweep + Reclaim BUY';}
 if(sweepHigh&&(bearEngulf||pLast.shoot)){strategy='Sweep + Reclaim SELL';}
-let thr=getThreshold();let signal='WAIT';
+let thr=getThreshold();let gap=Math.abs(buy-sell);
+let signal='WAIT';let gapFail=false;let strength={label:'NO TRADE',exit:'Wait'};
+if(buy>=thr&&buy>sell&&gap>=20){signal='BUY';}
+else if(sell>=thr&&sell>buy&&gap>=20){signal='SELL';}
+// V4.1 WEAK LOGIC: Allow 40+ with gap 20+ and 2x opponent as WEAK - EXIT FAST
+else if(buy>=40&&buy>sell&&gap>=20&&buy>=(sell*1.8||0)){signal='BUY';reasons.push('WEAK BUY: Score '+Math.round(buy)+' below normal threshold '+thr+' but Gap '+Math.round(gap)+' and 2x SELL - EXIT FAST AT TP1');}
+else if(sell>=40&&sell>buy&&gap>=20&&sell>=(buy*1.8||0)){signal='SELL';reasons.push('WEAK SELL: Score '+Math.round(sell)+' below normal threshold '+thr+' but Gap '+Math.round(gap)+' and 2x BUY - EXIT FAST AT TP1');}
+else if(Math.max(buy,sell)>=thr&&gap<20){gapFail=true;reasons.push('GAP TOO SMALL: BUY '+Math.round(buy)+' vs SELL '+Math.round(sell)+' = Gap '+Math.round(gap)+' < 20 - WAIT');}
+else if(Math.max(buy,sell)<40){reasons.push('TOO WEAK: BUY '+Math.round(buy)+' SELL '+Math.round(sell)+' both below 40 - No evidence, WAIT');}
+if(signal!=='WAIT'){let sc=signal==='BUY'?buy:sell;strength=getStrength(sc,gap,signal);}
 let support=rangeLow,resistance=rangeHigh,atrVal=lastAtr||last.c*0.002;
 let entry,sl,tp1,tp2,rr=0;
-if(buy>=thr&&buy>sell){signal='BUY';entry=last.c;sl=Math.min(support,last.c-atrVal*1.5);tp1=entry+(entry-sl);tp2=entry+(entry-sl)*2.2;rr=2.2;}
-else if(sell>=thr&&sell>buy){signal='SELL';entry=last.c;sl=Math.max(resistance,last.c+atrVal*1.5);tp1=entry-(sl-entry);tp2=entry-(sl-entry)*2.2;rr=2.2;}
-return{buy:Math.min(100,buy),sell:Math.min(100,sell),signal,entry,sl,tp1,tp2,rr,reasons,lastRsi,support,resistance,obValidBuy,obValidSell,lastPrice:last.c,atr:atrVal,threshold:thr,strategy};
+if(signal==='BUY'){entry=last.c;sl=Math.min(support,last.c-atrVal*1.5);if(obBuy.invalidation)sl=Math.min(sl,obBuy.invalidation-atrVal*0.2);tp1=entry+(entry-sl);tp2=entry+(entry-sl)*2.2;rr=2.2;}
+else if(signal==='SELL'){entry=last.c;sl=Math.max(resistance,last.c+atrVal*1.5);if(obSell.invalidation)sl=Math.max(sl,obSell.invalidation+atrVal*0.2);tp1=entry-(sl-entry);tp2=entry-(sl-entry)*2.2;rr=2.2;}
+return{buy:Math.min(100,buy),sell:Math.min(100,sell),signal,entry,sl,tp1,tp2,rr,reasons,lastRsi,lastAdx,lastMacd,lastVwap,support,resistance,obValidBuy,obValidSell,lastPrice:last.c,atr:atrVal,threshold:thr,strategy,gap,gapFail,premLabel,strength};
 }
 function calcQty(entry,sl){let risk=parseFloat($('riskUsd').value)||0.20;let dist=Math.abs(entry-sl);if(!dist)return'-';let qty=risk/dist;let sym=$('symbol').value;let min=(sym==='XAUUSD'||sym==='XAUUSDT')?0.01:0.001;let display=qty.toFixed(5);if(qty<min)display+=' - Below Bybit min '+min+', use min with tighter SL. Risk then $'+(min*dist).toFixed(2);return display+' (Risk $'+risk.toFixed(2)+')';}
-function renderLiveResult(r,mtf){
-$('buyScore').textContent=r.buy+'/100';$('sellScore').textContent=r.sell+'/100';$('buyBar').style.width=r.buy+'%';$('sellBar').style.width=r.sell+'%';
-let sig=r.signal;if(sig!=='WAIT'&&Math.max(r.buy,r.sell)<r.threshold)sig='WAIT';
-$('signal').textContent=sig==='WAIT'?'WAIT':sig+' '+Math.max(r.buy,r.sell)+'%';$('signal').className='result '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'wait');
-$('trend').textContent=mtf;$('modeRow').textContent=$('signalMode').value+' - Need '+r.threshold+'+';$('strategyName').textContent=r.strategy||'-';
+function renderLiveResult(r,mtf,sourceLabel){
+$('buyScore').textContent=Math.round(r.buy)+'/100';$('sellScore').textContent=Math.round(r.sell)+'/100';$('gapScore').textContent=Math.round(r.gap)+' '+(r.gap>=20?'✅ CLEAR':'❌ TOO CLOSE');$('gapScore').style.color=r.gap>=20?'#22c55e':'#ef4444';
+$('buyBar').style.width=r.buy+'%';$('sellBar').style.width=r.sell+'%';
+let sig=r.signal;
+$('signal').textContent=sig==='WAIT'?'WAIT':r.strength.label+' '+Math.max(Math.round(r.buy),Math.round(r.sell))+'%';$('signal').className='result '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'wait');
+$('trend').textContent=mtf;$('modeRow').textContent=$('signalMode').value+' - Need '+r.threshold+'+ + GAP 20+ (WEAK 40+ allowed if 2x)';$('strengthRow').textContent=r.strength.label+' - '+r.strength.exit;
+$('adxRow').textContent='ADX '+r.lastAdx.toFixed(1)+' '+(r.lastAdx>=25?'Strong Trend':'Weak / Ranging');$('indRow').textContent='RSI '+r.lastRsi.toFixed(1)+' | MACD '+(r.lastMacd>=0?'Bull':'Bear')+' | VWAP '+r.lastVwap.toFixed(2);
+$('strategyName').textContent=r.strategy||'-';
 $('ordertype').textContent=sig==='BUY'?'Buy Limit (Pullback)':sig==='SELL'?'Sell Limit (Pullback)':'Wait';
-$('confidence').textContent=Math.max(r.buy,r.sell)+'%';$('rr').textContent=sig==='WAIT'?'-':'1:'+r.rr.toFixed(1);
+$('confidence').textContent=Math.max(Math.round(r.buy),Math.round(r.sell))+'%';$('rr').textContent=sig==='WAIT'?'-':'1:'+r.rr.toFixed(1);
 $('entry').textContent=sig==='WAIT'?'-':r.entry.toFixed(2);$('sl').textContent=sig==='WAIT'?'-':r.sl.toFixed(2);
 $('tp1').textContent=sig==='WAIT'?'-':r.tp1.toFixed(2);$('tp2').textContent=sig==='WAIT'?'-':r.tp2.toFixed(2);
 $('qty').textContent=sig==='WAIT'?'-':calcQty(r.entry,r.sl);
-$('duration').textContent=sig==='WAIT'?'-':'M15: 1-4h';$('obInfo').textContent=r.obValidBuy?'VALID STRICT BULL OB':r.obValidSell?'VALID STRICT BEAR OB':'NO VALID OB - REJECTED';
-$('pattern').textContent=r.reasons.join(' | ');$('explanation').textContent='V2.9 BEST STRATEGY CLOSED-CANDLE ['+$('signalMode').value+'] '+r.reasons.join('. ')+'. RSI '+r.lastRsi.toFixed(1)+'. Support '+r.support.toFixed(2)+' Resistance '+r.resistance.toFixed(2)+'. Live Price now '+lastLivePrice.toFixed(2)+' vs Closed '+lastClosedPrice.toFixed(2)+'.';
-$('warn').textContent=sig==='WAIT'?'WAIT - Below '+r.threshold+'. Try another pair.':'Live only. Verify on Bybit. SCALP = half lot.';
-setStatus(sig==='WAIT'?'NO QUALIFIED SETUP - WAIT':'ANALYSIS DONE - '+sig);$('analysisType').textContent='LIVE-FEED V2.9';
+$('duration').textContent=sig==='WAIT'?'-':(r.strength.label.includes('WEAK')?'WEAK: Exit fast at TP1, 5-15 min':'M15: 1-4h | M5: 30min-2h');$('obInfo').textContent=r.obValidBuy?'VALID STRICT BULL OB':r.obValidSell?'VALID STRICT BEAR OB':'NO VALID OB - REJECTED';
+$('pattern').textContent=r.reasons.join(' | ');$('explanation').textContent='['+sourceLabel+'] V4.1 ['+$('signalMode').value+'] '+r.strength.label+' - '+r.strength.exit+'. BUY '+Math.round(r.buy)+' vs SELL '+Math.round(r.sell)+' = GAP '+Math.round(r.gap)+'. '+r.reasons.join('. ')+'. '+r.premLabel+'.';
+$('warn').textContent=sig==='WAIT'?(r.gapFail?'WAIT - Gap too small ('+Math.round(r.gap)+').':'WAIT - Too weak / Below threshold.'):(r.strength.label.includes('WEAK')?'⚠️ WEAK - EXIT FAST AT TP1 ONLY. Do NOT hold to TP2.':'['+sourceLabel+'] Verify on Bybit. HALF lot.');
+setStatus(sig==='WAIT'?'NO QUALIFIED SETUP - WAIT':'ANALYSIS DONE - '+r.strength.label);$('analysisType').textContent=sourceLabel;
 }
 function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
 async function fetchKline(sym,interval,limit=500){const url='https://api.bybit.com/v5/market/kline?category=linear&symbol='+sym+'&interval='+interval+'&limit='+limit;const res=await fetch(url);const j=await res.json();if(j.retCode!==0)throw new Error('Bybit error: '+(j.retMsg||''));return j.result.list.reverse().map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]}));}
 $('fetchLive').onclick=async()=>{
-const now=Date.now();if(now-lastFetchTime<30000){$('liveStatus').textContent='WAIT - You just fetched. Wait '+Math.ceil((30000-(now-lastFetchTime))/1000)+' sec. Bybit blocks spam.';return;}
+const now=Date.now();if(now-lastFetchTime<30000){$('liveStatus').textContent='WAIT - You just fetched. Wait '+Math.ceil((30000-(now-lastFetchTime))/1000)+' sec.';return;}
 const sym=$('symbol').value;if(['EURUSD','GBPUSD','USDJPY'].includes(sym)){alert('Forex has no Bybit live feed. Use Screenshot Mode.');return;}
-lastFetchTime=now;$('fetchLive').disabled=true;$('fetchLive').textContent='FETCHING... WAIT 30s';
-setStatus('FETCHING LIVE BYBIT '+sym+'... (Only 2 requests now)');
+lastFetchTime=now;$('fetchLive').disabled=true;$('fetchLive').textContent='FETCHING 4 TFs... WAIT 30s';
+setStatus('FETCHING LIVE BYBIT '+sym+' H4+H1+M15+M5...');
 try{
 const tf=$('timeframe').value;
-const main=await fetchKline(sym,tf);
-await sleep(600);
-const h4=await fetchKline(sym,'240');
-liveCandles={};liveCandles[tf]=main;liveCandles['240']=h4;liveCandles['60']=h4;
-let closed=main.slice(0,-1);lastClosedPrice=closed[closed.length-1].c;
-$('livePrice').textContent='Live Bybit Price: '+(lastLivePrice||main[main.length-1].c).toFixed(2)+' (Analysis uses last CLOSED candle)';
+const h4=await fetchKline(sym,'240');await sleep(600);
+const h1=await fetchKline(sym,'60');await sleep(600);
+const m15=await fetchKline(sym,'15');await sleep(600);
+const m5=await fetchKline(sym,'5');
+liveCandles={};liveCandles['240']=h4;liveCandles['60']=h1;liveCandles['15']=m15;liveCandles['5']=m5;liveCandles[tf]=liveCandles[tf]||m15;
+let main=liveCandles[tf];let closed=main.slice(0,-1);lastClosedPrice=closed[closed.length-1].c;
+let sH4=analyseCandles(h4),sH1=analyseCandles(h1),sM15=analyseCandles(m15),sM5=analyseCandles(m5);
+$('mtfH4Buy').textContent=Math.round(sH4.buy);$('mtfH4Sell').textContent=Math.round(sH4.sell);
+$('mtfH1Buy').textContent=Math.round(sH1.buy);$('mtfH1Sell').textContent=Math.round(sH1.sell);
+$('mtfM15Buy').textContent=Math.round(sM15.buy);$('mtfM15Sell').textContent=Math.round(sM15.sell);
+$('mtfM5Buy').textContent=Math.round(sM5.buy);$('mtfM5Sell').textContent=Math.round(sM5.sell);
+$('livePrice').textContent='Live Bybit Price: '+(lastLivePrice||main[main.length-1].c).toFixed(2);
 $('closedPrice').textContent=lastClosedPrice.toFixed(2);
-$('liveStatus').textContent='Fetched '+tf+' + H4 for '+sym+' (500 candles). Tap ANALYSE. Next fetch in 30 sec.';
-setStatus('LIVE READY - TAP ANALYSE');
+$('liveStatus').textContent='Fetched H4+H1+M15+M5 for '+sym+'. Tap ANALYSE.';
+setStatus('LIVE READY - TAP ANALYSE - LABEL: LIVE-FEED');
 }catch(e){setStatus('LIVE FETCH FAILED');$('liveStatus').textContent=e.message+' - WAIT 60 SECONDS then try ONCE.';lastFetchTime=Date.now();}
-setTimeout(()=>{$('fetchLive').disabled=false;$('fetchLive').textContent='FETCH LIVE BYBIT CANDLES';},30000);
+setTimeout(()=>{$('fetchLive').disabled=false;$('fetchLive').textContent='FETCH LIVE BYBIT CANDLES (ALL TF)';},30000);
 };
 function fileToDataURL(f){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('Read fail'));r.readAsDataURL(f);});}
 async function setupFile(id,statusId){
@@ -238,15 +263,7 @@ $(id).addEventListener('change',async()=>{
 let f=$(id).files[0];
 if(!f){$(statusId).textContent='No file chosen';return;}
 $(statusId).textContent='Reading '+f.name+' ...';
-try{
-let du=await fileToDataURL(f);
-let comma=du.indexOf(',');
-let base64=du.slice(comma+1);
-files[id]={mimeType:f.type||'image/jpeg',data:base64};
-$(statusId).textContent='UPLOADED: '+f.name+' ('+Math.round(f.size/1024)+' KB) - Ready for ANALYSE';
-$(statusId).className='small ok';
-setStatus('Screenshot uploaded - '+f.name);
-}catch(e){$(statusId).textContent='FAILED to read file: '+e.message;$(statusId).className='small fail';}
+try{let du=await fileToDataURL(f);let comma=du.indexOf(',');let base64=du.slice(comma+1);files[id]={mimeType:f.type||'image/jpeg',data:base64};$(statusId).textContent='UPLOADED: '+f.name+' - SCREENSHOT ONLY, NOT LIVE';$(statusId).className='small ok';setStatus('Screenshot uploaded - LABEL: SCREENSHOT');}catch(e){$(statusId).textContent='FAILED: '+e.message;$(statusId).className='small fail';}
 });
 }
 setupFile('image1','file1Status');setupFile('image2','file2Status');
@@ -257,36 +274,37 @@ if(broker==='BYBIT'){
 const tf=$('timeframe').value;
 if(!liveCandles[tf]){alert('Tap FETCH LIVE BYBIT CANDLES first');return;}
 const main=liveCandles[tf];const r=analyseCandles(main);
-const h4=analyseCandles(liveCandles['240']);
-let mtf='H4 Buy '+h4.buy+' Sell '+h4.sell+' | Main TF '+tf+' CLOSED';
-if(r.signal==='BUY'&&h4.sell>=70){r.signal='WAIT';r.reasons.push('HTF conflict H4 bearish');}
-if(r.signal==='SELL'&&h4.buy>=70){r.signal='WAIT';r.reasons.push('HTF conflict H4 bullish');}
-renderLiveResult(r,mtf);return;
+const h4=analyseCandles(liveCandles['240']);const h1=analyseCandles(liveCandles['60']);const m5=analyseCandles(liveCandles['5']);
+let mtf='H4 B'+Math.round(h4.buy)+' S'+Math.round(h4.sell)+' | H1 B'+Math.round(h1.buy)+' S'+Math.round(h1.sell)+' | M5 B'+Math.round(m5.buy)+' S'+Math.round(m5.sell);
+if($('signalMode').value!=='MORE'){
+if(r.signal==='BUY'&&(h4.sell>=70||h1.sell>=70)){r.signal='WAIT';r.reasons.push('MTF conflict: H4/H1 bearish');r.strength={label:'NO TRADE',exit:'Wait'};}
+if(r.signal==='SELL'&&(h4.buy>=70||h1.buy>=70)){r.signal='WAIT';r.reasons.push('MTF conflict: H4/H1 bullish');r.strength={label:'NO TRADE',exit:'Wait'};}
 }else{
-if(!files.image1||!files.image2){alert('Upload both screenshots - check UPLOADED under each file');return;}
-setStatus('AI READING SCREENSHOTS...');
-try{
-const promptText='Strict analyst. Analyse BOTH screenshots for '+$('symbol').value+'. Mode='+$('signalMode').value+' Threshold='+thr+'. OB valid ONLY if displacement + BOS/CHOCH + FVG + fresh + not mitigated + discount/premium + clear invalidation. Use EMA,RSI,MACD,VWAP,ATR,BOS,CHOCH,FVG,sweep + candles Hammer, Shooting Star, Pin Bar, Engulfing, Morning Star, Evening Star, 3 Soldiers, Doji, Inside Bar. Best strategies: Trend+Pullback, Sweep+Reclaim, OB+FVG Confluence, Breakout Retest. Score BUY/SELL 0-100. Require '+thr+'. RR 1:2 min else WAIT. Return ONLY JSON with signal, buy_score, sell_score, confidence, order_type, entry, stop_loss, tp1, tp2, trend, rr, duration, ob, pattern, explanation.';
-let part1={text:promptText};
-let part2={inlineData:{mimeType:files.image1.mimeType,data:files.image1.data}};
-let part3={inlineData:{mimeType:files.image2.mimeType,data:files.image2.data}};
-let parts=[part1,part2,part3];
-let resp=null,data=null;
-for(let model of ['gemini-2.5-flash','gemini-2.0-flash']){
-resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0.2,responseMimeType:'application/json'}})});
-data=await resp.json();if(resp.ok)break;
+if(r.signal==='BUY'&&(h4.sell>=70||h1.sell>=70)){r.reasons.push('Warning: H4/H1 bearish but MORE allows');}
+if(r.signal==='SELL'&&(h4.buy>=70||h1.buy>=70)){r.reasons.push('Warning: H4/H1 bullish but MORE allows');}
 }
+renderLiveResult(r,mtf,'LIVE-FEED (Bybit) - REAL TIME');return;
+}else{
+if(!files.image1||!files.image2){alert('Upload both screenshots');return;}
+setStatus('AI READING SCREENSHOTS - LABEL: SCREENSHOT, NOT LIVE...');
+try{
+const promptText='Strict analyst. Analyse BOTH screenshots for '+$('symbol').value+'. THIS IS SCREENSHOT ANALYSIS, NOT LIVE. Label it SCREENSHOT. Mode='+$('signalMode').value+' Threshold='+thr+' + GAP RULE: BUY and SELL must differ by 20+ or WAIT. WEAK RULE: If score 40+ and gap 20+ and one side is 1.8x the other, label WEAK BUY/SELL - EXIT FAST AT TP1 ONLY. If 55+ MEDIUM, 60+ STRONG. Engine: EMA,RSI,MACD,VWAP,ADX,ATR,BOS,CHOCH,FVG,sweep,support/resistance,premium/discount. OB valid ONLY if displacement + BOS/CHOCH + FVG + fresh + not mitigated + discount/premium + invalidation. Candles: Hammer, Shooting Star, Pin Bar, Engulfing, Morning Star, Evening Star, 3 Soldiers, Doji, Inside Bar. Score BUY/SELL 0-100. Require '+thr+' AND gap 20+ OR weak 40+ rule. RR 1:2 min else WAIT. Return ONLY JSON with signal, buy_score, sell_score, confidence, order_type, entry, stop_loss, tp1, tp2, trend, rr, duration, ob, pattern, explanation.';
+let part1={text:promptText};let part2={inlineData:{mimeType:files.image1.mimeType,data:files.image1.data}};let part3={inlineData:{mimeType:files.image2.mimeType,data:files.image2.data}};let parts=[part1,part2,part3];
+let resp=null,data=null;
+for(let model of ['gemini-2.5-flash','gemini-2.0-flash']){resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0.2,responseMimeType:'application/json'}})});data=await resp.json();if(resp.ok)break;}
 if(!resp.ok)throw new Error(data?.error?.message||'Gemini error');
-const ans=data.candidates[0].content.parts.map(p=>p.text).join('');
-const start=ans.indexOf('{');const end=ans.lastIndexOf('}');
-const j=JSON.parse(ans.slice(start,end+1));
-let sig=(j.signal||'WAIT').toUpperCase();if(Math.max(j.buy_score||0,j.sell_score||0)<thr)sig='WAIT';
-$('signal').textContent=sig==='WAIT'?'WAIT':sig+' '+Math.max(j.buy_score||0,j.sell_score||0)+'%';$('signal').className='result '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'wait');
-$('buyScore').textContent=(j.buy_score||0)+'/100';$('sellScore').textContent=(j.sell_score||0)+'/100';$('buyBar').style.width=(j.buy_score||0)+'%';$('sellBar').style.width=(j.sell_score||0)+'%';
-$('trend').textContent=j.trend||'-';$('modeRow').textContent=$('signalMode').value+' - Need '+thr+'+';$('strategyName').textContent=j.pattern||'-';$('ordertype').textContent=j.order_type||'-';$('confidence').textContent=(j.confidence||0)+'%';
-$('rr').textContent=j.rr||'-';$('entry').textContent=j.entry||'-';$('sl').textContent=j.stop_loss||'-';$('tp1').textContent=j.tp1||'-';$('tp2').textContent=j.tp2||'-';$('duration').textContent=j.duration||'-';$('obInfo').textContent=j.ob||'-';$('pattern').textContent=j.pattern||'-';$('explanation').textContent='SCREENSHOT V2.9 ['+$('signalMode').value+']. '+(j.explanation||'');
-$('analysisType').textContent='SCREENSHOT (Exness)';$('warn').textContent=sig==='WAIT'?'WAIT - Below '+thr+'.':'Screenshot only. Verify live price.';
-setStatus(sig==='WAIT'?'NO QUALIFIED SETUP - WAIT':'ANALYSIS DONE - '+sig);
+const ans=data.candidates[0].content.parts.map(p=>p.text).join('');const start=ans.indexOf('{');const end=ans.lastIndexOf('}');const j=JSON.parse(ans.slice(start,end+1));
+let bs=j.buy_score||0, ss=j.sell_score||0, gap=Math.abs(bs-ss);
+let sig=(j.signal||'WAIT').toUpperCase();let strengthLabel='NO TRADE';
+if(Math.max(bs,ss)>=thr&&gap>=20){strengthLabel= Math.max(bs,ss)>=60?'STRONG '+sig:Math.max(bs,ss)>=55?'MEDIUM '+sig:sig;}
+else if(Math.max(bs,ss)>=40&&gap>=20&&Math.max(bs,ss)>=Math.min(bs,ss)*1.8){strengthLabel='WEAK '+sig+' - EXIT FAST';}
+else sig='WAIT';
+$('signal').textContent=sig==='WAIT'?'WAIT':strengthLabel+' '+Math.max(bs,ss)+'%';$('signal').className='result '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'wait');
+$('buyScore').textContent=bs+'/100';$('sellScore').textContent=ss+'/100';$('gapScore').textContent=gap+' '+(gap>=20?'✅ CLEAR':'❌ TOO CLOSE');$('buyBar').style.width=bs+'%';$('sellBar').style.width=ss+'%';
+$('trend').textContent=j.trend||'-';$('modeRow').textContent=$('signalMode').value+' - Need '+thr+'+ + GAP 20+ (WEAK 40+ allowed)';$('strengthRow').textContent=strengthLabel;$('adxRow').textContent='See explanation (Screenshot)';$('indRow').textContent='See explanation (Screenshot)';$('ordertype').textContent=j.order_type||'-';$('confidence').textContent=(j.confidence||0)+'%';
+$('rr').textContent=j.rr||'-';$('entry').textContent=j.entry||'-';$('sl').textContent=j.stop_loss||'-';$('tp1').textContent=j.tp1||'-';$('tp2').textContent=j.tp2||'-';$('duration').textContent=j.duration||'-';$('obInfo').textContent=j.ob||'-';$('pattern').textContent=j.pattern||'-';$('explanation').textContent='[SCREENSHOT - NOT LIVE] V4.1 '+strengthLabel+' BUY '+bs+' vs SELL '+ss+' = GAP '+gap+'. '+(j.explanation||'');
+$('analysisType').textContent='SCREENSHOT (Exness) - NOT LIVE';$('warn').textContent=sig==='WAIT'?'WAIT - Too weak / Gap small.':(strengthLabel.includes('WEAK')?'⚠️ WEAK - EXIT FAST AT TP1 ONLY.':'[SCREENSHOT] Verify live price.');
+setStatus(sig==='WAIT'?'NO QUALIFIED SETUP - WAIT [SCREENSHOT]':'ANALYSIS DONE - '+strengthLabel+' [SCREENSHOT]');
 }catch(e){setStatus('ANALYSIS ERROR');$('explanation').textContent=e.message;}
 }
 };
@@ -294,4 +312,4 @@ $('reset').onclick=()=>{liveCandles={};files={image1:null,image2:null};$('file1S
 loadKey();
 </script>
 </body>
-</html>
+  </html>
