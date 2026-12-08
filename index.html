@@ -203,7 +203,7 @@ Confidence must be honest from 0 to 100. If setup is unclear, screenshots confli
       {inlineData:{mimeType:files.image1.mimeType,data:base64FromDataURL(files.image1.dataUrl)}},
       {inlineData:{mimeType:files.image2.mimeType,data:base64FromDataURL(files.image2.dataUrl)}}
     ];
-    const endpoint='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key='+encodeURIComponent(key);
+    const endpoint='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key);
     const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:0.2,responseMimeType:'application/json',maxOutputTokens:1200}})});
     let data;
     try{data=await response.json();}catch(e){throw new Error('Gemini returned an unreadable response.');}
