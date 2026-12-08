@@ -203,16 +203,38 @@ Confidence must be honest from 0 to 100. If setup is unclear, screenshots confli
       {inlineData:{mimeType:files.image1.mimeType,data:base64FromDataURL(files.image1.dataUrl)}},
       {inlineData:{mimeType:files.image2.mimeType,data:base64FromDataURL(files.image2.dataUrl)}}
     ];
-    const endpoint='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key);
-    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:0.2,responseMimeType:'application/json',maxOutputTokens:1200}})});
-    let data;
-    try{data=await response.json();}catch(e){throw new Error('Gemini returned an unreadable response.');}
-    if(!response.ok){
+    // Try the lighter model first, then the alternate Flash model if this
+    // Google AI Studio project does not have access to the first model.
+    const modelChoices=['gemini-3.5-flash-lite','gemini-3.8-flash'];
+    let response=null, data=null, selectedModel='';
+    for(const model of modelChoices){
+      setStatus('CONNECTING TO GEMINI — '+model.toUpperCase());
+      const endpoint='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key);
+      try{
+        response=await fetch(endpoint,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          signal:AbortSignal.timeout(60000),
+          body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:0.2,responseMimeType:'application/json',maxOutputTokens:1200}})
+        });
+      }catch(networkError){
+        if(networkError.name==='TimeoutError'||networkError.name==='AbortError') throw new Error('Gemini took too long to respond. Check your connection and try again.');
+        throw new Error('Could not connect to Gemini. Check your internet connection and try again.');
+      }
+      try{data=await response.json();}catch(e){throw new Error('Gemini returned an unreadable response.');}
+      if(response.ok){selectedModel=model;break;}
       const apiMessage=data?.error?.message||('HTTP '+response.status);
-      if(response.status===400||response.status===403) throw new Error('Gemini rejected the request: '+apiMessage);
-      if(response.status===404) throw new Error('The selected Gemini model is unavailable for this API key or endpoint. Check the model name in Google AI Studio.');
+      if(response.status===404){
+        // Model not available to this key/project: try the next supported option.
+        continue;
+      }
+      if(response.status===400||response.status===403) throw new Error('Gemini rejected the request ('+response.status+'): '+apiMessage);
       if(response.status===429) throw new Error('Gemini rate limit or quota reached. Wait and try again, or check your API usage and billing settings.');
-      throw new Error(apiMessage);
+      throw new Error('Gemini API error ('+response.status+'): '+apiMessage);
+    }
+    if(!selectedModel){
+      const lastMessage=data?.error?.message||'No eligible model returned a response.';
+      throw new Error('Neither Gemini model was available to this API key. Google API response: '+lastMessage+' Open Google AI Studio, check that this key belongs to an active Gemini API project, and check the project model access.');
     }
     const candidate=data?.candidates?.[0];
     if(!candidate) throw new Error(data?.promptFeedback?.blockReason?'Gemini blocked the prompt: '+data.promptFeedback.blockReason:'Gemini returned no analysis. Try clearer screenshots.');
