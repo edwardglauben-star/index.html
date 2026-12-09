@@ -31,7 +31,7 @@
 </div>
 <div class="grid">
  <section class="card span3"><div class="kicker">Live Price</div><div class="big gold" id="livePrice">—</div><div id="change24" class="sub">24h Change: —</div><div class="stats"><div class="stat"><span>LAST CLOSED M5</span><b id="closedPrice">—</b></div><div class="stat"><span>LIVE − CLOSED</span><b id="difference">—</b></div></div></section>
- <section class="card span3"><div class="kicker">Live Candles</div><div class="big" id="candleCount">0 / 500</div><div class="sub">M5 • Closed candles only</div><div class="stats"><div class="stat"><span>LAST UPDATE</span><b id="lastUpdate">—</b></div><div class="stat"><span>DATA SOURCE</span><b id="source">—</b></div></div></section>
+ <section class="card span3"><div class="kicker">Live Candles</div><div class="big" id="candleCount">0 / 200</div><div class="sub">M5 • Closed candles only</div><div class="stats"><div class="stat"><span>LAST UPDATE</span><b id="lastUpdate">—</b></div><div class="stat"><span>DATA SOURCE</span><b id="source">—</b></div></div></section>
  <section class="card span3"><div class="kicker">Broker</div><div class="big gold">EXCH</div><div class="sub">Public market data feed</div><div class="section"><div class="lineitem"><span>Market</span><b id="marketName">BTCUSDT</b></div><div class="lineitem"><span>Entry timeframe</span><b>M5 ONLY</b></div><div class="lineitem"><span>Signal lock</span><b class="green">CLOSED CANDLE</b></div></div></section>
  <section class="card span3"><div class="kicker">Trade Decision</div><div class="signal" id="decision">WAIT</div><span class="pill wait" id="locked">LOCKED • CLOSED CANDLE</span><div class="sub" id="decisionReason" style="margin-top:10px">Fetch data to calculate a setup.</div></section>
  <section class="card span8"><h2>Live M5 Chart <span class="muted">/ closed candles</span></h2><div class="chartbox"><canvas id="chart"></canvas></div><div class="chartnote">Candles are fetched from public endpoints. The currently forming M5 candle is excluded from analysis.</div></section>
@@ -41,23 +41,40 @@
   <div class="barline"><b class="gold">GAP</b><div class="track"><div id="gapBar" class="fill" style="background:var(--gold)"></div></div><b id="gapScore">0</b></div>
  </div><div class="section"><div class="lineitem"><span>Setup name</span><b id="setupName">—</b></div><div class="lineitem"><span>Entry</span><b id="entry">—</b></div><div class="lineitem"><span>Stop loss</span><b id="sl">—</b></div><div class="lineitem"><span>TP1 • 1R</span><b id="tp1">—</b></div><div class="lineitem"><span>TP2 • 2R / liquidity</span><b id="tp2">—</b></div></div></section>
  <section class="card span6"><h2>AMD Stage</h2><div class="row"><span class="kicker">Market phase</span><span class="pill wait" id="amdBadge">WAIT / UNKNOWN</span></div><div class="stats"><div class="stat"><span>RANGE HIGH</span><b id="rangeHigh">—</b></div><div class="stat"><span>RANGE LOW</span><b id="rangeLow">—</b></div></div><p class="analysis-text" id="amdText">Waiting for sufficient closed candles to identify accumulation, sweep/manipulation and distribution.</p></section>
- <section class="card span6"><h2>Order Block Validity</h2><div class="row"><span class="kicker">Sweep requirement</span><span class="pill wait" id="obBadge">NOT CHECKED</span></div><div class="section"><div class="lineitem"><span>OB type</span><b id="obType">—</b></div><div class="lineitem"><span>OB zone</span><b id="obZone">—</b></div><div class="lineitem"><span>Sweep before OB</span><b id="obSweep">—</b></div><div class="lineitem"><span>Validity</span><b id="obValidity">—</b></div></div><p class="analysis-text" id="obText">First OB without a prior liquidity sweep is invalid and must be skipped.</p></section> <section class="card span6"><h2>HTF Bias • 1D + 4H</h2><div class="row"><span class="kicker">Higher timeframe filter</span><span class="pill wait" id="htfBadge">WAIT</span></div><div class="section"><div class="lineitem"><span>Daily bias</span><b id="dailyBias">—</b></div><div class="lineitem"><span>4H bias</span><b id="fourBias">—</b></div><div class="lineitem"><span>HTF OB zone</span><b id="htfZone">—</b></div><div class="lineitem"><span>Trade restriction</span><b id="htfRestriction">—</b></div></div></section>
+ <section class="card span6"><h2>Order Block Validity</h2><div class="row"><span class="kicker">Sweep requirement</span><span class="pill wait" id="obBadge">NOT CHECKED</span></div><div class="section"><div class="lineitem"><span>OB type</span><b id="obType">—</b></div><div class="lineitem"><span>OB zone</span><b id="obZone">—</b></div><div class="lineitem"><span>Sweep before OB</span><b id="obSweep">—</b></div><div class="lineitem"><span>Validity</span><b id="obValidity">—</b></div></div><p class="analysis-text" id="obText">First OB without a prior liquidity sweep is invalid and must be skipped.</p></section>
+ <section class="card span6"><h2>HTF Bias • 1D + 4H</h2><div class="row"><span class="kicker">Higher timeframe filter</span><span class="pill wait" id="htfBadge">WAIT</span></div><div class="section"><div class="lineitem"><span>Daily bias</span><b id="dailyBias">—</b></div><div class="lineitem"><span>4H bias</span><b id="fourBias">—</b></div><div class="lineitem"><span>HTF OB zone</span><b id="htfZone">—</b></div><div class="lineitem"><span>Trade restriction</span><b id="htfRestriction">—</b></div></div></section>
  <section class="card span6"><h2>EMA • VWAP • Moving Averages</h2><div class="section" id="maRows"><div class="lineitem"><span>9 EMA</span><b>—</b></div></div><div class="lineitem"><span>Market bias</span><b id="maBias">NEUTRAL WAIT</b></div><div class="lineitem"><span>Early signal</span><b id="earlySignal">—</b></div></section>
  <section class="card span6"><h2>BUY Analysis</h2><div class="signal green" id="buyAnalysisTitle">WAIT</div><p class="analysis-text" id="buyAnalysis">No confirmed BUY setup.</p></section>
  <section class="card span6"><h2>SELL Analysis</h2><div class="signal red" id="sellAnalysisTitle">WAIT</div><p class="analysis-text" id="sellAnalysis">No confirmed SELL setup.</p></section>
+
+ <section class="card span12" id="visionCard"><h2>AI Screenshot Intelligence <span class="gold">/ VISION ENGINE</span></h2>
+  <p class="analysis-text">Upload a chart screenshot. The vision service should read the chart, identify structure and setups, then compare its findings with live Bybit M5 data. Screenshot-only levels are never treated as verified live prices.</p>
+  <div class="toolbar" style="margin:10px 0 0;padding:0;border:0;background:none;box-shadow:none">
+   <input id="shotFile" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:100%;color:var(--muted);font-size:11px">
+   <button class="btn primary" id="visionBtn" type="button">ANALYSE SCREENSHOT</button>
+   <button class="btn" id="clearShotBtn" type="button">CLEAR IMAGE</button>
+  </div>
+  <label class="kicker" for="visionEndpoint">SECURE VISION BACKEND URL</label>
+  <input id="visionEndpoint" type="url" placeholder="https://your-secure-backend.example/analyze" autocomplete="url" style="display:block;width:100%;margin:6px 0 8px;padding:11px;border-radius:9px;border:1px solid var(--line);background:#080e17;color:var(--text)">
+  <div class="sub">Endpoint is saved only in this browser. Do not paste a private AI API key here. Host the AI key on your backend, not in this HTML file.</div>
+  <div id="shotPreviewWrap" class="hidden" style="margin-top:12px"><img id="shotPreview" alt="Selected chart screenshot preview" style="max-width:100%;max-height:340px;border:1px solid var(--line);border-radius:10px;display:block"></div>
+  <div class="section"><divclass="row"><b>VISION RESULT</b><span class="pill wait" id="visionStatus">NOT CONNECTED</span></div><div id="visionResult" class="analysis-text" style="margin-top:10px">Choose a screenshot and configure a secure vision backend to begin.</div></div>
+  <div class="notice">Required backend contract: accept POST JSON containing image.mimeType, image.data (base64), market, timeframe, livePrice, recentClosedM5Candles and analysisRules. Return JSON with an analysis object or a readable text field. The AI must return WAIT when the screenshot is unclear or live and visual data disagree.</div>
+ </section>
+
  <section class="card span12"><h2>Structure • Liquidity • Candlestick Analysis</h2><div class="stats">
  <div class="stat"><span>BOS / CHOCH</span><b id="structure">—</b></div><div class="stat"><span>FVG</span><b id="fvg">—</b></div>
  <div class="stat"><span>DEMAND / SUPPLY</span><b id="zones">—</b></div><div class="stat"><span>CANDLE PATTERN</span><b id="pattern">—</b></div>
  <div class="stat"><span>BREAKOUT STATUS</span><b id="breakout">—</b></div><div class="stat"><span>BSL / SSL TARGET</span><b id="liquidity">—</b></div>
  </div><div class="notice">Educational signal engine only. It does not place orders or guarantee outcomes. Market-structure concepts are algorithmic approximations; confirm levels and risk independently before trading.</div><div id="error" class="error"></div></section>
 </div>
-<div class="footer">AI SCALPER ELITE V6 • M5 CLOSED-CANDLE ANALYSIS • PUBLIC DATA ONLY</div>
+<div class="footer">AI SCALPER ELITE V6 • LIVE M5 + SCREENSHOT VISION • PUBLIC MARKET DATA</div>
 </div>
 <script>
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const state={candles:[],ticker:null,source:'—',timer:null,live:false,lastAnalysis:null};
+const state={candles:[],ticker:null,source:'—',timer:null,live:false,lastAnalysis:null,scanBusy:false,candleBusy:false,lastAnalyzedTime:0,htfCache:null,htfAt:0,lastCandlePoll:0,activeSetup:null,oppositeCount:0};
 const fmt=n=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:6}):'—';
 const pct=n=>Number.isFinite(n)?(n>=0?'+':'')+n.toFixed(2)+'%':'—';
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
@@ -68,16 +85,18 @@ function setText(id,v){$(id).textContent=v}
 function pill(id,text,kind='wait'){const e=$(id);e.textContent=text;e.className='pill '+kind}
 function apiError(e){setText('error',e?String(e):'')}
 function fmtTime(t){return new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}
-async function fetchJson(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();return j}
+async function fetchJson(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 async function bybitKline(symbol,interval,limit){const j=await fetchJson(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${symbol}&interval=${interval}&limit=${limit}`);if(j.retCode!==0)throw Error(j.retMsg||'Bybit kline unavailable');return j.result.list.reverse().map(x=>candle([x[0],x[1],x[2],x[3],x[4],x[5]]))}
 async function binanceKline(symbol,interval,limit){const j=await fetchJson(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`);return j.map(candle)}
-async function getKlines(symbol,interval,limit){try{return {data:await bybitKline(symbol,interval,limit),source:'BYBIT API'}}catch(a){try{return {data:await binanceKline(symbol,interval,limit),source:'BINANCE API'}}catch(b){throw Error('Both market-data endpoints failed. '+a.message+' | '+b.message)}}}
+async function getKlines(symbol,interval,limit){try{return {data:(await bybitKline(symbol,interval,limit)).sort((a,b)=>a.time-b.time),source:'BYBIT API'}}catch(a){try{return {data:(await binanceKline(symbol,interval,limit)).sort((a,b)=>a.time-b.time),source:'BINANCE API'}}catch(b){throw Error('Both market-data endpoints failed. '+a.message+' | '+b.message)}}}
 async function getTicker(symbol){try{const j=await fetchJson(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${symbol}`);if(j.retCode!==0||!j.result.list.length)throw Error(j.retMsg||'No ticker');const x=j.result.list[0];return {last:+x.lastPrice,change:+x.price24hPcnt*100,source:'BYBIT API'}}catch(a){try{const x=await fetchJson(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`);return {last:+x.lastPrice,change:+x.priceChangePercent,source:'BINANCE API'}}catch(b){throw Error('Ticker fetch failed: '+a.message+' | '+b.message)}}}
 function closedOnly(a,intervalMs){const now=Date.now();return a.filter(x=>x.time+intervalMs<=now)}
-async function fetchMarket(){const symbol=$('symbol').value;setText('marketName',symbol);setText('error','');$('fetchBtn').disabled=true;try{
- const [m5,tick]=await Promise.all([getKlines(symbol,'5',500),getTicker(symbol)]);
- state.candles=closedOnly(m5.data,300000).slice(-500);state.ticker=tick;state.source=m5.source+(tick.source!==m5.source?' / '+tick.source:'');renderLive();setText('source',state.source);setText('candleCount',state.candles.length+' / 500');setText('lastUpdate',fmtTime(Date.now()));setText('connection','Live data connected');$('dot').classList.add('on');drawChart();if(state.candles.length>=40)await analyseAsync();else setText('decisionReason','Not enough closed candles yet (need at least 40).');
- }catch(e){apiError(e.message);setText('connection','Data unavailable');$('dot').classList.remove('on')}finally{$('fetchBtn').disabled=false}}
+async function fetchMarket(){if(state.scanBusy)return;state.scanBusy=true;const symbol=$('symbol').value;setText('marketName',symbol);setText('error','');$('fetchBtn').disabled=true;try{
+ const [m5,tick]=await Promise.all([getKlines(symbol,'5',200),getTicker(symbol)]);
+ state.candles=closedOnly(m5.data,300000).slice(-200);state.ticker=tick;state.source=m5.source+(tick.source!==m5.source?' / '+tick.source:'');renderLive();setText('source',state.source);setText('candleCount',state.candles.length+' / 200');setText('lastUpdate',fmtTime(Date.now()));setText('connection','Live data connected');$('dot').classList.add('on');drawChart();if(state.candles.length>=40)await analyseAsync(true);else setText('decisionReason','Not enough closed candles yet (need at least 40).');
+ }catch(e){apiError(e.message);setText('connection','Data unavailable');$('dot').classList.remove('on')}finally{$('fetchBtn').disabled=false;state.scanBusy=false}}
+async function refreshClosedCandles(){if(state.candleBusy||!state.live)return;state.candleBusy=true;try{const symbol=$('symbol').value,{data,source}=await getKlines(symbol,'5',3);const fresh=closedOnly(data,300000);if(!fresh.length)return;let changed=false;for(const candle of fresh){const i=state.candles.findIndex(x=>x.time===candle.time);if(i>=0)state.candles[i]=candle;else{state.candles.push(candle);changed=true}}state.candles=state.candles.slice(-200);state.source=source+(state.ticker?.source&&source!==state.ticker.source?' / '+state.ticker.source:'');setText('source',state.source);setText('candleCount',state.candles.length+' / 200');if(changed){setText('lastUpdate',fmtTime(Date.now()));drawChart();await analyseAsync(false)}}catch(e){setText('connection','Candle refresh retrying')}finally{state.candleBusy=false}}
+
 function renderLive(){if(!state.ticker)return;const c=state.candles.at(-1),p=state.ticker.last;setText('livePrice',fmt(p));setText('change24','24h Change: '+pct(state.ticker.change));setText('closedPrice',c?fmt(c.close):'—');setText('difference',c?fmt(p-c.close):'—')}
 function findStructure(c){const n=c.length,last=c[n-1],prev=c[n-2],window=c.slice(-21,-1);const priorHigh=Math.max(...window.map(x=>x.high)),priorLow=Math.min(...window.map(x=>x.low));let bos=last.close>priorHigh?'BOS UP':last.close<priorLow?'BOS DOWN':'NO BOS';
  let sweepLow=last.low<priorLow&&last.close>priorLow,sweepHigh=last.high>priorHigh&&last.close<priorHigh;
@@ -107,20 +126,11 @@ function findOB(c,structure){let found=null;for(let i=c.length-3;i>=Math.max(2,c
  const prior=c.slice(0,found.index),swept=prior.some((x,i)=>i>5&&(x.low<Math.min(...prior.slice(Math.max(0,i-20),i).map(z=>z.low))||x.high>Math.max(...prior.slice(Math.max(0,i-20),i).map(z=>z.high))));
  found.valid=swept;return found}
 function htfBias(c){if(c.length<30)return {bias:'UNKNOWN',ob:null};const closes=c.map(x=>x.close),e=ema(closes,20);let bias=closes.at(-1)>e?'BULLISH':closes.at(-1)<e?'BEARISH':'NEUTRAL';let ob=null;for(let i=c.length-3;i>=Math.max(1,c.length-60);i--){let x=c[i],d=c[i+1];if(x.close<x.open&&d.close>d.open&&Math.abs(d.close-d.open)>Math.abs(x.close-x.open)*1.8){ob={type:'BULLISH',low:x.low,high:x.high};break}if(x.close>x.open&&d.close<d.open&&Math.abs(d.close-d.open)>Math.abs(x.close-x.open)*1.8){ob={type:'BEARISH',low:x.low,high:x.high};break}}return {bias,ob}}
-function analyse(){const c=state.candles;if(c.length<40)return;const closes=c.map(x=>x.close),last=c.at(-1),price=last.close;
- const e9=ema(closes,9),e20=ema(closes,20),ma7=sma(closes,7),ma14=sma(closes,14),ma28=sma(closes,28);
- let pv=0,vol=0;for(const x of c.slice(-288)){const typical=(x.high+x.low+x.close)/3;pv+=typical*x.volume;vol+=x.volume}const vwap=vol?pv/vol:price;
- const bull=price>e9&&e9>e20&&price>vwap&&price>ma7&&ma7>ma14&&ma14>ma28;
- const bear=price<e9&&e9<e20&&price<vwap&&price<ma7&&ma7<ma14&&ma14<ma28;
- const early=e9>e20&&closes.at(-2)<=e20?'EARLY BUY':e9<e20&&closes.at(-2)>=e20?'EARLY SELL':'—';
- const st=findStructure(c),fvg=detectFvg(c),pattern=detectPattern(c),ob=findOB(c,st),doubleTop=detectDoubleTop(c);
- const highs=c.slice(-30,-1).map(x=>x.high),lows=c.slice(-30,-1).map(x=>x.low),rangeHigh=Math.max(...highs),rangeLow=Math.min(...lows);
- const recent=c.slice(-12),rangePct=(rangeHigh-rangeLow)/Math.max(price,1),accum=rangePct<.012&&recent.filter(x=>x.close>rangeLow&&x.close<rangeHigh).length>=9;
- let amd=accum?'STAGE 1 • ACCUMULATION':st.sweepLow||st.sweepHigh?'STAGE 2 • MANIPULATION':(st.bos!=='NO BOS'?'STAGE 3 • DISTRIBUTION':'WAIT / UNKNOWN');
- const h4=awaitableBiasPlaceholder(); // replaced below
-}
-function awaitableBiasPlaceholder(){return null}
-async function analyseAsync(){const c=state.candles;if(c.length<40)return;const closes=c.map(x=>x.close),last=c.at(-1),price=last.close;
+function setupStorageKey(){return 'scalperActiveSetup:'+ $('symbol').value}
+function loadActiveSetup(){try{const x=JSON.parse(localStorage.getItem(setupStorageKey())||'null');if(x&&x.symbol===$('symbol').value&&Date.now()-x.createdAt<24*60*60*1000&&['BUY','SELL'].includes(x.direction)){state.activeSetup=x;return x}}catch(e){}state.activeSetup=null;return null}
+function saveActiveSetup(){try{if(state.activeSetup)localStorage.setItem(setupStorageKey(),JSON.stringify(state.activeSetup));else localStorage.removeItem(setupStorageKey())}catch(e){}}
+function clearActiveSetup(reason){state.activeSetup=null;state.oppositeCount=0;saveActiveSetup();return reason}
+async function analyseAsync(force=false){const c=state.candles;if(c.length<40)return;const closes=c.map(x=>x.close),last=c.at(-1),price=last.close;
  const e9=ema(closes,9),e20=ema(closes,20),ma7=sma(closes,7),ma14=sma(closes,14),ma28=sma(closes,28);
  let pv=0,vol=0;for(const x of c.slice(-288)){const typ=(x.high+x.low+x.close)/3;pv+=typ*x.volume;vol+=x.volume}const vwap=vol?pv/vol:price;
  const bull=price>e9&&e9>e20&&price>vwap&&price>ma7&&ma7>ma14&&ma14>ma28,bear=price<e9&&e9<e20&&price<vwap&&price<ma7&&ma7<ma14&&ma14<ma28;
@@ -129,9 +139,13 @@ async function analyseAsync(){const c=state.candles;if(c.length<40)return;const 
  const highs=c.slice(-30,-1).map(x=>x.high),lows=c.slice(-30,-1).map(x=>x.low),rangeHigh=Math.max(...highs),rangeLow=Math.min(...lows),recent=c.slice(-12);
  const accum=(rangeHigh-rangeLow)/Math.max(price,1)<.012&&recent.filter(x=>x.close>rangeLow&&x.close<rangeHigh).length>=9;
  const amd=accum?'STAGE 1 • ACCUMULATION':st.sweepLow||st.sweepHigh?'STAGE 2 • MANIPULATION':st.bos!=='NO BOS'?'STAGE 3 • DISTRIBUTION':'WAIT / UNKNOWN';
+ if(!force&&state.lastAnalyzedTime===last.time)return;
  let d1={bias:'UNKNOWN',ob:null},h4={bias:'UNKNOWN',ob:null};
- try{const [a,b]=await Promise.all([getKlines($('symbol').value,'D',100),getKlines($('symbol').value,'240',100)]);d1=htfBias(closedOnly(a.data,86400000));h4=htfBias(closedOnly(b.data,14400000))}catch(e){setText('error','HTF data unavailable: '+e.message)}
- const inBull=d1.ob?.type==='BULLISH'&&price>=d1.ob.low&&price<=d1.ob.high||h4.ob?.type==='BULLISH'&&price>=h4.ob.low&&price<=h4.ob.high;const inBear=d1.ob?.type==='BEARISH'&&price>=d1.ob.low&&price<=d1.ob.high||h4.ob?.type==='BEARISH'&&price>=h4.ob.low&&price<=h4.ob.high;
+ if(state.htfCache&&Date.now()-state.htfAt<900000){d1=state.htfCache.d1;h4=state.htfCache.h4}else{
+  try{const [a,b]=await Promise.all([getKlines($('symbol').value,'D',60),getKlines($('symbol').value,'240',60)]);d1=htfBias(closedOnly(a.data,86400000));h4=htfBias(closedOnly(b.data,14400000));state.htfCache={d1,h4};state.htfAt=Date.now()}catch(e){setText('error','HTF data unavailable: '+e.message);if(state.htfCache){d1=state.htfCache.d1;h4=state.htfCache.h4}}}
+ state.lastAnalyzedTime=last.time;
+ const inBull=d1.ob?.type==='BULLISH'&&price>=d1.ob.low&&price<=d1.ob.high||h4.ob?.type==='BULLISH'&&price>=h4.ob.low&&price<=h4.ob.high;
+ const inBear=d1.ob?.type==='BEARISH'&&price>=d1.ob.low&&price<=d1.ob.high||h4.ob?.type==='BEARISH'&&price>=h4.ob.low&&price<=h4.ob.high;
  const htfZone=inBull?'INSIDE BULLISH OB':inBear?'INSIDE BEARISH OB':'Outside detected HTF OB';
  const htfRestriction=inBear?'NO BUY • SELL OR WAIT':inBull?'NO SELL • BUY OR WAIT':'No OB restriction';
  let buy=0,sell=0,buyReasons=[],sellReasons=[];
@@ -152,15 +166,34 @@ async function analyseAsync(){const c=state.candles;if(c.length<40)return;const 
  if(!validOB){buy=Math.min(buy,59);sell=Math.min(sell,59)}
  const direction=buy>=60&&buy-sell>=20?'BUY':sell>=60&&sell-buy>=20?'SELL':'WAIT';
  const allowedAMD=amd.startsWith('STAGE 3');
- const finalSignal=direction!=='WAIT'&&allowedAMD&&validOB&&isRetest&&fvgRetest?direction:'WAIT';
- let setup=(finalSignal==='BUY'?buyReasons:sellReasons).join(' + ')||'No complete setup';
- const entry=price;let sl=NaN,tp1=NaN,tp2=NaN;
- if(finalSignal==='BUY'){sl=ob.low;const risk=entry-sl;if(risk>0){tp1=entry+risk;tp2=Math.max(entry+2*risk,...highs.filter(x=>x>entry).slice(-1))}}
- if(finalSignal==='SELL'){sl=ob.high;const risk=sl-entry;if(risk>0){tp1=entry-risk;tp2=Math.min(entry-2*risk,...lows.filter(x=>x<entry).slice(-1))}}
+ const candidate=direction!=='WAIT'&&allowedAMD&&validOB&&isRetest&&fvgRetest?direction:'WAIT';
+ // A signal is a market setup, not a one-candle vote. Keep it active until its stop/invalidation is reached.
+ let active=state.activeSetup||loadActiveSetup(),setupNote='';
+ if(active&&active.symbol!==$('symbol').value){state.activeSetup=null;active=null;saveActiveSetup()}
+ if(active){
+   const invalidated=active.direction==='BUY'?last.low<=active.sl:last.high>=active.sl;
+   const oppositeBreak=active.direction==='BUY'?st.bos==='BOS DOWN'&&st.choch==='CHOCH DOWN':st.bos==='BOS UP'&&st.choch==='CHOCH UP';
+   state.oppositeCount=oppositeBreak?state.oppositeCount+1:0;
+   if(invalidated){setupNote='Previous '+active.direction+' setup invalidated: stop/invalidation level touched. Waiting for a fresh setup.';clearActiveSetup(setupNote);active=null}
+   else if(state.oppositeCount>=2){setupNote='Previous '+active.direction+' setup invalidated by two confirmed opposite structure closes. Waiting for a fresh setup.';clearActiveSetup(setupNote);active=null}
+   else setupNote='ACTIVE SETUP HELD — ordinary opposite-colour candles do not reverse the signal.';
+ }
+ if(!active&&candidate!=='WAIT'&&!setupNote){
+   const proposedSL=candidate==='BUY'?ob.low:ob.high,proposedEntry=price,risk=candidate==='BUY'?proposedEntry-proposedSL:proposedSL-proposedEntry;
+   if(Number.isFinite(risk)&&risk>0){
+     const proposedTP1=candidate==='BUY'?proposedEntry+risk:proposedEntry-risk;
+     const proposedTP2=candidate==='BUY'?Math.max(proposedEntry+2*risk,...highs.filter(x=>x>proposedEntry).slice(-1)):Math.min(proposedEntry-2*risk,...lows.filter(x=>x<proposedEntry).slice(-1));
+     active={symbol:$('symbol').value,direction:candidate,entry:proposedEntry,sl:proposedSL,tp1:proposedTP1,tp2:proposedTP2,setup:(candidate==='BUY'?buyReasons:sellReasons).join(' + '),createdAt:Date.now(),createdCandle:last.time};
+     state.activeSetup=active;state.oppositeCount=0;saveActiveSetup();setupNote='NEW SETUP CONFIRMED — signal locked to this structure.';
+   }
+ }
+ const finalSignal=active?active.direction:'WAIT';
+ let setup=active?active.setup:(setupNote||'No complete setup');
+ const entry=active?active.entry:price;let sl=active?active.sl:NaN,tp1=active?active.tp1:NaN,tp2=active?active.tp2:NaN;
  setText('buyScore',buy);setText('sellScore',sell);setText('gapScore',gap);$('buyBar').style.width=buy+'%';$('sellBar').style.width=sell+'%';$('gapBar').style.width=gap+'%';
  setText('decision',finalSignal);$('decision').className='signal '+(finalSignal==='BUY'?'green':finalSignal==='SELL'?'red':'gold');
- pill('locked','LOCKED • CLOSED CANDLE','wait');setText('decisionReason',finalSignal==='WAIT'?'Strict rule not met: 60+ score, 20+ gap, Stage 3 and valid swept OB required.':'Score, gap, AMD, swept OB, OB retest and FVG retest filters passed.');
- setText('setupName',setup);setText('entry',finalSignal==='WAIT'?'—':fmt(entry));setText('sl',Number.isFinite(sl)?fmt(sl):'—');setText('tp1',Number.isFinite(tp1)?fmt(tp1):'—');setText('tp2',Number.isFinite(tp2)?fmt(tp2):'—');
+ pill('locked',finalSignal==='WAIT'?'WAIT • CLOSED CANDLE':'SETUP LOCKED • '+finalSignal,finalSignal==='BUY'?'buy':finalSignal==='SELL'?'sell':'wait');setText('decisionReason',finalSignal==='WAIT'?(setupNote||'Strict rule not met: 60+ score, 20+ gap, Stage 3 and valid swept OB required.'):(setupNote||'Confirmed setup remains active. It will not flip on a single opposite candle; it ends only at invalidation or confirmed opposite structure.'));
+ setText('setupName',setup+(active?' • '+(setupNote.includes('NEW SETUP')?'NEW':'ACTIVE'):'') );setText('entry',finalSignal==='WAIT'?'—':fmt(entry));setText('sl',Number.isFinite(sl)?fmt(sl):'—');setText('tp1',Number.isFinite(tp1)?fmt(tp1):'—');setText('tp2',Number.isFinite(tp2)?fmt(tp2):'—');
  setText('rangeHigh',fmt(rangeHigh));setText('rangeLow',fmt(rangeLow));pill('amdBadge',amd,amd.startsWith('STAGE 3')?'buy':amd.startsWith('STAGE 2')?'sell':'wait');
  setText('amdText',accum?'Sideways range detected. Range high/low marked; wait for a sweep and subsequent expansion.':st.sweepLow||st.sweepHigh?'Liquidity manipulation detected. Do not enter during the sweep; wait for Stage 3 expansion.':st.bos!=='NO BOS'?'Expansion/structure break detected. Confirm that manipulation preceded distribution before considering an entry.':'No clear three-stage AMD sequence confirmed.');
  setText('obType',ob?ob.type:'—');setText('obZone',ob?fmt(ob.low)+' – '+fmt(ob.high):'—');setText('obSweep',ob?(ob.valid?'YES':'NO'):'Not found');setText('obValidity',ob?(ob.valid?'YES • Sweep Done':'NO • No Sweep Skip'):'NO • No OB');pill('obBadge',ob?.valid?'OB VALID • YES':'OB INVALID • SKIP',ob?.valid?'buy':'sell');setText('obText',ob?(ob.valid?'A liquidity sweep was detected before this displacement OB. Retest is still required.':'First OB, No Sweep - SKIP. This zone is not eligible for a trade.'):'No qualifying displacement order block found.');
@@ -178,14 +211,23 @@ function drawChart(){const canvas=$('chart'),ctx=canvas.getContext('2d'),w=canva
  const min=Math.min(...c.map(x=>x.low)),max=Math.max(...c.map(x=>x.high)),pad=(max-min)*.08||1,lo=min-pad,hi=max+pad,priceY=v=>h-18-(v-lo)/(hi-lo)*(h-36);
  ctx.strokeStyle='#1d2a3a';ctx.lineWidth=1;for(let i=0;i<5;i++){let y=15+i*(h-30)/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
  ctx.font='10px system-ui';ctx.fillStyle='#8290a3';for(let i=0;i<5;i++){let v=hi-i*(hi-lo)/4;ctx.fillText(fmt(v),5,12+i*(h-30)/4)}
- const step=w/c.length,cw=Math.max(2,step*.58);c.forEach((x,i)=>{let xx=i*step+step/2,yo=priceY(x.open),yc=priceY(x.close),yh=priceY(x.high),yl=priceY(x.low),up=x.close>=x.open;ctx.strokeStyle=up?'#27d69a':'#ff6576';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(xx,yh);ctx.lineTo(xx,yl);ctx.stroke();ctx.fillRect(xx-cw/2,Math.min(yo,yc),cw,Math.max(1,Math.abs(yc-yo)))});
- const last=c.at(-1);ctx.strokeStyle='#e8bd55';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(0,priceY(last.close));ctx.lineTo(w,priceY(last.close));ctx.stroke();ctx.setLineDash([]);
- }async function start(){if(state.timer)return;state.live=true;await fetchMarket();state.timer=setInterval(async()=>{try{const tick=await getTicker($('symbol').value);state.ticker=tick;renderLive();setText('connection','Live price updating');$('dot').classList.add('on')}catch(e){setText('connection','Live price reconnecting')}} ,3000)}
+ const step=w/c.length,cw=Math.max(2,step*.58);c.forEach((x,i)=>{let xx=i*step+step/2,yo=priceY(x.open),yc=priceY(x.close),yh=priceY(x.high),yl=priceY(x.low),up=x.close>=x.open;ctx.strokeStyle=up?'#27d69a':'#ff6576';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(xx,yh);ctx.lineTo(xx,yl);ctx.stroke();ctx.fillRect(xx-cw/2,Math.min(yo,yc),cw,Math.max(1,Math.abs(yc-yo)))});const last=c.at(-1);ctx.strokeStyle='#e8bd55';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(0,priceY(last.close));ctx.lineTo(w,priceY(last.close));ctx.stroke();ctx.setLineDash([]);
+}
+async function start(){if(state.live)return;state.live=true;await fetchMarket();if(!state.live)return;state.timer=setInterval(async()=>{if(!state.live||state.scanBusy)return;try{const tick=await getTicker($('symbol').value);state.ticker=tick;renderLive();setText('connection','Live price updating');$('dot').classList.add('on');if(Date.now()-state.lastCandlePoll>=15000){state.lastCandlePoll=Date.now();refreshClosedCandles()}}catch(e){setText('connection','Live price reconnecting')}},2500)}
 function stop(){if(state.timer)clearInterval(state.timer);state.timer=null;state.live=false;setText('connection','Live price stopped');$('dot').classList.remove('on')}
-function reset(){stop();state.candles=[];state.ticker=null;state.lastAnalysis=null;['livePrice','change24','closedPrice','difference','lastUpdate','source','entry','sl','tp1','tp2','setupName'].forEach(id=>setText(id,'—'));setText('candleCount','0 / 500');setText('decision','WAIT');setText('decisionReason','Reset. Fetch market data to begin.');setText('buyScore','0');setText('sellScore','0');setText('gapScore','0');['buyBar','sellBar','gapBar'].forEach(id=>$(id).style.width='0');$('chart').getContext('2d').clearRect(0,0,$('chart').width,$('chart').height);apiError('')}
+function reset(){stop();state.candles=[];state.ticker=null;state.lastAnalysis=null;state.activeSetup=null;state.oppositeCount=0;saveActiveSetup();state.lastAnalyzedTime=0;state.htfCache=null;state.htfAt=0;state.lastCandlePoll=0;['livePrice','change24','closedPrice','difference','lastUpdate','source','entry','sl','tp1','tp2','setupName'].forEach(id=>setText(id,'—'));setText('candleCount','0 / 200');setText('decision','WAIT');setText('decisionReason','Reset. Fetch market data to begin.');setText('buyScore','0');setText('sellScore','0');setText('gapScore','0');['buyBar','sellBar','gapBar'].forEach(id=>$(id).style.width='0');$('chart').getContext('2d').clearRect(0,0,$('chart').width,$('chart').height);apiError('')}
 async function backtest(){if(state.candles.length<80){apiError('Fetch candles before running the simple historical signal check.');return}let hits=0,trades=0;const original=state.candles;for(let i=60;i<original.length-3;i+=5){const sub=original.slice(0,i+1),cl=sub.map(x=>x.close),e9=ema(cl,9),e20=ema(cl,20),m7=sma(cl,7),m14=sma(cl,14),m28=sma(cl,28),p=cl.at(-1);if((p>e9&&e9>e20&&p>m7&&m7>m14&&m14>m28)||(p<e9&&e9<e20&&p<m7&&m7<m14&&m14<m28)){trades++;const dir=p>e9?1:-1,next=original[i+1];if((next.close-next.open)*dir>0)hits++}}apiError(`Quick trend-candle sample: ${trades} qualifying trend observations; ${hits} next-candle direction matches. This is NOT a full strategy backtest: no fees, slippage, intrabar stop/target simulation or complete AMD/OB rules.`)}
-$('fetchBtn').addEventListener('click',fetchMarket);$('analyseBtn').addEventListener('click',analyseAsync);$('startBtn').addEventListener('click',start);$('stopBtn').addEventListener('click',stop);$('resetBtn').addEventListener('click',reset);$('backtestBtn').addEventListener('click',backtest);
-$('symbol').addEventListener('change',async()=>{stop();await fetchMarket();if(state.live)start()});window.addEventListener('resize',drawChart);
+
+let selectedShot=null,shotUrl=null;
+function setVisionStatus(t,k='wait'){pill('visionStatus',t,k)}
+$('visionEndpoint').value=localStorage.getItem('scalperVisionEndpoint')||'';
+$('visionEndpoint').addEventListener('change',()=>localStorage.setItem('scalperVisionEndpoint',$('visionEndpoint').value.trim()));
+$('shotFile').addEventListener('change',()=>{const f=$('shotFile').files?.[0];selectedShot=null;if(shotUrl)URL.revokeObjectURL(shotUrl);shotUrl=null;$('shotPreviewWrap').classList.add('hidden');if(!f){setVisionStatus('NO IMAGE');return}if(!['image/png','image/jpeg','image/webp'].includes(f.type)){setVisionStatus('UNSUPPORTED FILE');setText('visionResult','Use PNG, JPEG or WebP.');return}if(f.size>8*1024*1024){setVisionStatus('IMAGE TOO LARGE');setText('visionResult','Maximum screenshot size is 8 MB.');return}selectedShot=f;shotUrl=URL.createObjectURL(f);$('shotPreview').src=shotUrl;$('shotPreviewWrap').classList.remove('hidden');setVisionStatus('IMAGE READY','buy');setText('visionResult','Screenshot loaded. Connect your secure backend, then analyse.');});
+$('clearShotBtn').addEventListener('click',()=>{selectedShot=null;$('shotFile').value='';if(shotUrl)URL.revokeObjectURL(shotUrl);shotUrl=null;$('shotPreview').removeAttribute('src');$('shotPreviewWrap').classList.add('hidden');setVisionStatus('NO IMAGE');setText('visionResult','Choose a screenshot to analyse.');});
+$('visionBtn').addEventListener('click',async()=>{const endpoint=$('visionEndpoint').value.trim();if(!selectedShot){setVisionStatus('NO IMAGE');setText('visionResult','Select a chart screenshot first.');return}if(!endpoint){setVisionStatus('BACKEND REQUIRED');setText('visionResult','Enter your secure backend URL. A static GitHub Pages file cannot safely keep a private AI key or run a private vision model by itself.');return}let url;try{url=new URL(endpoint);if(!['https:','http:'].includes(url.protocol))throw Error()}catch(e){setVisionStatus('INVALID URL');setText('visionResult','Enter a valid HTTPS backend URL.');return}const btn=$('visionBtn');btn.disabled=true;setVisionStatus('ANALYSING');setText('visionResult','Sending screenshot and current market context to your vision backend…');try{const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(Error('Could not read screenshot'));r.readAsDataURL(selectedShot)});const payload={image:{mimeType:selectedShot.type,data},market:$('symbol').value,timeframe:'M5',livePrice:state.ticker?.last??null,livePriceSource:state.ticker?.source??null,recentClosedM5Candles:state.candles.slice(-120),analysisRules:{method:'AMD + ICT + SMC',steps:['Identify accumulation range high and low','Detect liquidity manipulation/sweep; do not enter during the sweep','Require displacement and confirmed BOS/CHOCH for distribution','Identify FVG and order block; require liquidity sweep before a valid OB','Use higher-timeframe bias as context only; M5 is the only entry timeframe','Read visible symbol/timeframe/price; mark uncertain OCR as unknown','Compare screenshot levels with supplied live M5 candles and live price','Return WAIT if image is unclear, stale, conflicting, choppy or incomplete','Never invent prices, indicators, news or confirmations','Validate BUY: SL below entry and TP above entry; SELL: SL above entry and TP below entry','Calculate risk/reward exactly; prefer minimum 1:2 after realistic costs'],outputFields:['verdict BUY/SELL/WAIT','symbol and screenshot timeframe','visible price and OCR confidence','market structure and AMD stage','liquidity sweep, BOS/CHOCH','FVG and swept order block zones','entry, stop loss, TP1, TP2','risk reward','vision/live data agreement','reasons and invalidation']}};const resp=await fetch(url.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const raw=await resp.text();let out;try{out=JSON.parse(raw)}catch(e){throw Error('Backend returned non-JSON response (HTTP '+resp.status+').')}if(!resp.ok)throw Error(out.error||out.message||('Backend HTTP '+resp.status));const a=out.analysis||out;const lines=[];if(out.text)lines.push(out.text);for(const [k,v] of Object.entries(a)){if(v!==null&&v!==undefined&&typeof v!=='object')lines.push(k.replace(/([A-Z])/g,' $1')+': '+v);else if(Array.isArray(v))lines.push(k+': '+v.join(', '))}setText('visionResult',lines.join('\n')||JSON.stringify(out,null,2));const verdict=String(a.verdict||a.signal||'WAIT').toUpperCase();setVisionStatus(verdict.includes('BUY')?'VISION: BUY':verdict.includes('SELL')?'VISION: SELL':'VISION: WAIT',verdict.includes('BUY')?'buy':verdict.includes('SELL')?'sell':'wait');}catch(e){setVisionStatus('ANALYSIS FAILED','sell');setText('visionResult',e.message+'\nCheck that the backend supports HTTPS, JSON POST and CORS for this GitHub Pages origin.')}finally{btn.disabled=false}});
+
+$('fetchBtn').addEventListener('click',fetchMarket);$('analyseBtn').addEventListener('click',()=>analyseAsync(true));$('startBtn').addEventListener('click',start);$('stopBtn').addEventListener('click',stop);$('resetBtn').addEventListener('click',reset);$('backtestBtn').addEventListener('click',backtest);
+$('symbol').addEventListener('change',async()=>{const wasLive=state.live;stop();state.activeSetup=null;state.oppositeCount=0;loadActiveSetup();state.htfCache=null;state.htfAt=0;state.lastAnalyzedTime=0;await fetchMarket();if(wasLive)start()});window.addEventListener('resize',drawChart);
 start();
 })();
 </script>
