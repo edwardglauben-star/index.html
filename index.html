@@ -3068,5 +3068,125 @@ async function start(){
 start();
 
 </script>
+<script>
+/* NYX V3 FIXES: paste this whole block just above </body>. Signals only. */
+(()=>{
+const failed=[];
+function patch(fn,pairs){
+  let s=fn.toString();
+  for(const [find,put,name] of pairs){
+    const next=s.replace(find,put);
+    if(next===s)failed.push(name);
+    s=next;
+  }
+  return (0,eval)('('+s+')');
+}
+
+/* 1. reversal warning no longer gets stuck
+   2. shooting star must be a red candle */
+engine=patch(engine,[
+  [/warningStage===1&&(\s*warningAge>5)/g,'warningStage>=1&&$1','warning timeout'],
+  [/warningAge>5/g,'warningAge>10','warning age'],
+  [/warningStage===1&&(\s*latest(Low|High)&&)/g,'warningStage>=1&&$1','warning cancel'],
+  [/result\.reversalDetail=warningDetail;/,'result.reversalDetail=warningDetail;(result.hist=result.hist||[])[i]=[dir,warning,warningStage];','backtest record']
+]);
+candlePatterns=patch(candlePatterns,[[/c\.c<p\.o;/,'c.c<c.o;','shooting star']]);
+
+/* 3. backtest follows the live rules (order flow has no history) */
+backtest=function(all){
+  if(all.length<100){rows('bt',[['Not enough candles']]);return}
+  const r=engine(all),closes=all.map(c=>c.c),fast=emaSeries(closes,9),slow=emaSeries(closes,21);
+  const signal={};
+  r.events.forEach(e=>signal[e.i]=e);
+  let o=null,trades=0,wins=0,total=0;
+  const take=(price,part)=>{
+    o.net+=((price-o.entry)*o.d-(price+o.entry)*.00055)*part;
+    o.left-=part;
+  };
+  const close=price=>{
+    take(price,o.left);
+    const R=o.net/o.risk;
+    trades++;total+=R;if(R>0)wins++;
+    o=null;
+  };
+  for(let i=50;i<all.length;i++){
+    const c=all[i],[dir,warn,stage]=r.hist[i]||[0,0,0];
+    if(o){
+      const d=o.d,hit=v=>d>0?c.h>=v:c.l<=v;
+      if(d>0?c.l<=o.stop:c.h>=o.stop)close((c.o-o.stop)*d<0?c.o:o.stop);
+      else{
+        if(!o.t1&&hit(o.entry+d*o.risk)){
+          take(o.entry+d*o.risk,.4);o.t1=true;
+          const be=o.entry+d*o.entry*.0011;
+          o.stop=d>0?max(o.stop,be):min(o.stop,be);
+        }
+        if(!o.t2&&hit(o.entry+d*o.risk*2)){
+          take(o.entry+d*o.risk*2,.3);o.t2=true;
+          o.stop=d>0?max(o.stop,o.entry+d*o.risk):min(o.stop,o.entry+d*o.risk);
+        }
+        if(hit(o.entry+d*o.risk*3))close(o.entry+d*o.risk*3);
+        else{
+          o.best=d>0?max(o.best,c.h):min(o.best,c.l);
+          if(o.t1){
+            const trail=o.best-d*averageRange(all,i)*(stage===1?1.2:1.7);
+            o.stop=d>0?max(o.stop,trail):min(o.stop,trail);
+          }
+          if(dir===-d||(stage>=2&&warn===-d))close(c.c);
+        }
+      }
+    }
+    const e=signal[i];
+    if(!e||o||r.flats[i]||dir!==e.d||(stage>=2&&warn===-e.d))continue;
+    const d=e.d,p=candlePatterns(all,i);
+    if(!(d>0?p.bull:p.bear))continue;
+    const score=10+38+((fast[i]-slow[i])*d>0?12:0)+8+
+      ((c.c-c.o)*d>0&&(c.c-all[i-1].c)*d>0?5:0)+(warn===d?6:0);
+    if(score>=65)o={d,entry:e.price,stop:e.stop,risk:abs(e.price-e.stop),left:1,net:0,best:e.price,t1:false,t2:false};
+  }
+  rows('bt',[['Trades',trades],['Wins after fees',wins],['Losses after fees',trades-wins],
+    ['Win rate',trades?f(wins/trades*100)+'%':'–'],['Net result (R)',f(total)],
+    ['Days tested',f(all.length/1440)],['Order flow','not included']]);
+};
+
+/* 4. the open paper trade survives a refresh */
+const TRADE='nyx_v3_open';
+try{open=JSON.parse(localStorage.getItem(TRADE))||null}catch(e){}
+const keep=()=>{
+  try{
+    if(open&&liveCandles.length)open.seen=liveCandles[liveCandles.length-1].t;
+    localStorage.setItem(TRADE,JSON.stringify(open));
+  }catch(e){}
+};
+setInterval(keep,1000);
+const oldFinish=finish;
+finish=(...a)=>{oldFinish(...a);try{localStorage.setItem(TRADE,'null')}catch(e){}};
+
+/* 5. history shows newest first */
+$('log').innerHTML='';
+store.h.forEach(addLine);
+
+/* 6. reload missed candles before every (re)connection */
+const oldConnect=connect;
+connect=async function(){
+  try{
+    const seen=open&&open.seen;
+    const fresh=await loadHistory(5);
+    liveCandles=fresh;
+    livePrice=fresh[fresh.length-1].c;
+    state=engine(fresh.slice(0,-1));
+    if(seen)for(const c of fresh){
+      if(open&&c.t>=seen)manageOpenTrade(c.c,c);
+    }
+    show();draw();
+    oldConnect();
+  }catch(e){
+    $('status').textContent='Reload failed. Retrying…';
+    setTimeout(connect,5000);
+  }
+};
+
+if(failed.length)alert('Some fixes were not applied: '+failed.join(', '));
+})();
+</script>
 </body>
 </html>
